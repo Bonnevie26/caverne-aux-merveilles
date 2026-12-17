@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliers | La Caverne aux Merveilles</title>
+<meta name="description" content="Ateliers créatifs à Embrun animés par les créateurs de La Caverne aux Merveilles : aquarelle, laine feutrée, poterie, savon, plantes.">
+<meta property="og:title" content="Ateliers | La Caverne aux Merveilles">
+<meta property="og:description" content="Ateliers créatifs à Embrun animés par les créateurs de La Caverne aux Merveilles : aquarelle, laine feutrée, poterie, savon, plantes.">
+<meta property="og:image" content="../images/accueil-05.jpg">
+<link rel="icon" href="../images/favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<a class="skip" href="#contenu">Passer au contenu principal</a>
+<div class="saison-band" id="saison-band"><span class="nb-star">✦</span><p id="saison-txt"></p><span class="nb-star">✦</span></div>
+<div class="noel-sky" aria-hidden="true"></div>
+<script>{
+// Décor du mois : choisi automatiquement selon la date du jour
+const C={red:'#a3262a',vert:'#4a5a3c',ocre:'#b98f3e',mousse:'#7d8f55',eau:'#5d8a80',marron:'#6e4f36',rouille:'#9a5a2e',lav:'#7b6aa0',ciel:'#4f7894'};
+const svg=(b,v='0 0 24 24')=>`<svg viewBox="${v}" width="100%" height="100%">${b}</svg>`;
+const S={
+ star:()=>'✦',
+ flake:()=>svg('<g stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/></g>'),
+ gift:c=>svg(`<rect x="3" y="9" width="18" height="12" rx="1.5" fill="${c}"/><rect x="2" y="6" width="20" height="4.5" rx="1" fill="${c}"/><rect x="10.6" y="6" width="2.8" height="15" fill="#e2c983"/><path d="M12 6c-1.8-3.4-5.6-3.2-4.7-.6.5 1.2 2.8.8 4.7.6zm0 0c1.8-3.4 5.6-3.2 4.7-.6-.5 1.2-2.8.8-4.7.6z" fill="#e2c983"/>`),
+ ski:c=>svg(`<path d="M3 20L20 3" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M7 21L21 7" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M18.5 2.5l2 2M20.5 6.5l1.5 1.5" stroke="#fff" stroke-width="1.6"/>`),
+ luge:c=>svg(`<path d="M3 15h16c2 0 3-1.5 2.5-3" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="5" y="10" width="13" height="3" rx="1" fill="${c}"/><path d="M7 13v2M16 13v2" stroke="${c}" stroke-width="1.6"/>`),
+ egg:c=>svg(`<ellipse cx="12" cy="13" rx="7" ry="9" fill="${c}"/><path d="M5.5 12c2-2 4 2 6.5 0s4.5-2 6.5 0" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="9" cy="17" r="1" fill="#fff"/><circle cx="15" cy="17" r="1" fill="#fff"/>`),
+ fleur:c=>svg(`<g fill="${c}"><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15.5" cy="18" r="4"/><circle cx="8.5" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle cx="12" cy="13" r="3" fill="#f3d27a"/>`),
+ petale:c=>svg(`<path d="M12 3c5 4 5 12 0 18C7 15 7 7 12 3z" fill="${c}" opacity=".85"/>`),
+ soleil:()=>svg('<circle cx="12" cy="12" r="5" fill="#f3c64a"/><g stroke="#f3c64a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>'),
+ lavande:()=>svg('<path d="M12 23V8" stroke="#6f8a4c" stroke-width="1.5"/><g fill="#8c78b8"><ellipse cx="12" cy="3" rx="1.6" ry="2.2"/><ellipse cx="10.6" cy="6" rx="1.6" ry="2.2"/><ellipse cx="13.4" cy="6" rx="1.6" ry="2.2"/><ellipse cx="10.6" cy="9.4" rx="1.6" ry="2.2"/><ellipse cx="13.4" cy="9.4" rx="1.6" ry="2.2"/></g>'),
+ champi:c=>svg(`<path d="M3 12c0-5 4-8 9-8s9 3 9 8z" fill="${c}"/><circle cx="8" cy="8.5" r="1.3" fill="#f8f1e0"/><circle cx="14" cy="7" r="1.1" fill="#f8f1e0"/><circle cx="17" cy="10" r="1" fill="#f8f1e0"/><path d="M9.5 12h5l.8 8.5c0 1-1.4 1.5-3.3 1.5s-3.3-.5-3.3-1.5z" fill="#efe4cc"/>`),
+ feuille:c=>svg(`<path d="M12 2c6 4 8 10 3 17-1 1.5-5 1.5-6 0C4 12 6 6 12 2z" fill="${c}"/><path d="M12 4v18" stroke="#5a3a1e" stroke-width="1" opacity=".6"/>`),
+};
+const T={
+ 1:{bg:C.vert,txt:'<b>Bonne année 2027 !</b> Que cette nouvelle année soit belle, douce… et faite main.',items:[['flake',null,4],['star',null,1]]},
+ 2:{bg:C.ciel,txt:'<b>Vive la glisse !</b> Entre deux descentes, venez vous réchauffer au fond de la caverne.',items:[['flake',null,3],['ski',C.rouille,1],['luge',C.red,1]]},
+ 4:{bg:C.ocre,txt:'<b>Joyeuses Pâques !</b> Partez à la chasse aux trésors faits main à la boutique.',items:[['egg',C.red,1],['egg',C.eau,1],['egg',C.mousse,1],['fleur','#f2a7b5',1]]},
+ 5:{bg:C.mousse,txt:'<b>Le printemps fleurit à la caverne !</b> Couleurs, fleurs et nouvelles créations vous attendent.',items:[['fleur','#f2a7b5',1],['fleur','#f3d27a',1],['petale','#e98aa0',2],['petale','#b9c58f',1]]},
+ 7:{bg:C.eau,txt:'<b>Bel été à Embrun !</b> Lac, trail, Embrunman, marchés et lavande… faites une pause artisanale à la boutique.',items:[['soleil',null,1],['lavande',null,2],['petale','#8c78b8',1]]},
+ 9:{bg:C.marron,txt:'<b>C’est la rentrée… et la saison des champignons !</b> Venez cueillir de belles idées à la caverne.',items:[['champi',C.red,1],['champi','#a0703c',1],['feuille','#c58b2e',1]]},
+ 10:{bg:C.rouille,txt:'<b>L’automne s’installe dans la caverne.</b> Feuilles dorées et créations chaleureuses pour les jours plus frais.',items:[['feuille','#c58b2e',1],['feuille','#a3452a',1],['feuille','#d6a84a',1],['champi','#a0703c',.4]]},
+ 12:{bg:C.red,txt:'<b>Joyeuses fêtes de fin d’année !</b> À la boutique, des cadeaux qui font deux heureux : vous, et celui qui les a créés.',items:[['star',null,2],['gift',C.red,1],['gift',C.vert,1],['gift',C.ocre,1]]},
+};
+const MAP={1:1,2:2,3:2,4:4,5:5,6:5,7:7,8:7,9:9,10:10,11:10,12:12};
+window.saison=m=>{
+ const t=T[MAP[m]],band=document.getElementById('saison-band'),sky=document.querySelector('.noel-sky');
+ band.style.background=t.bg;document.getElementById('saison-txt').innerHTML=t.txt;sky.innerHTML='';
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const pool=[];t.items.forEach(([k,c,w])=>{for(let i=0;i<w*4;i++)pool.push([k,c])});
+ for(let i=0;i<24;i++){const [k,c]=pool[Math.floor(Math.random()*pool.length)];const e=document.createElement('span');
+  e.className='fall '+(k==='star'?'star':'obj')+(k==='flake'?' flake':'');e.style.left=Math.random()*100+'%';
+  e.style.animationDuration=(9+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*16)+'s';
+  const sz=k==='star'?6+Math.random()*9:k==='flake'?8+Math.random()*10:13+Math.random()*10;e.style.width=e.style.height=sz+'px';
+  if(k==='star'){e.textContent='✦';e.style.fontSize=sz+'px'}else e.innerHTML=S[k](c);sky.appendChild(e)}
+};
+saison(new Date().getMonth()+1);
+}</script>
+<header class="site-header">
+  <a class="logo" href="../"><img src="../images/logo.png" alt="La Caverne aux Merveilles" width="505" height="150"></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav><ul><li><a href="../">Accueil</a></li><li><a href="../galerie/">Nos créateurs</a></li><li><a href="../ateliers/" aria-current=page>Ateliers</a></li><li><a href="../contact/">Contact</a></li></ul></nav>
+</header>
+<main id="contenu">
+<section class="page-hero">
+  <div class="wrap"><p class="kicker">Apprendre avec les créateurs</p><h1>Les ateliers</h1>
+  <p>En petit groupe, à la boutique, pour petits et grands. Pour réserver, un simple appel à l’artisan suffit.</p></div>
+</section>
+
+<section class="wrap month">
+  <figure class="poster"><a href="../images/affiche-2026-12.jpg" target="_blank"><img src="../images/affiche-2026-12.jpg" alt="Affiche des ateliers de Décembre 2026"></a><figcaption>L'affiche du mois · cliquez pour l'agrandir</figcaption></figure>
+  <div class="month-list">
+    <p class="kicker">Ce mois-ci à la boutique</p>
+    <h2 class="h1">Décembre 2026</h2>
+    <div class="agenda-wrap"><ul class="agenda" data-limit=""><li class="ag" data-d="2026-12-06">
+  <div class="ag-date"><span>Dim</span><b>6</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Laine feutrée</h3><p class="who">avec Anne Lavelle</p>
+    <p class="meta">10h – 12h · 30 € · enfant 15 € · Boules de Noël et cadeaux originaux</p></div>
+  <a class="ag-book" href="tel:+33608039585" aria-label="Réserver Laine feutrée au 06 08 03 95 85"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 08 03 95 85</small></span></a>
+</li><li class="ag" data-d="2026-12-06">
+  <div class="ag-date"><span>Dim</span><b>6</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Aquarelle créative</h3><p class="who">avec Haïfa Bonnevie</p>
+    <p class="meta">14h – 16h · 15 € · Ados et adultes</p></div>
+  <a class="ag-book" href="tel:+33668983454" aria-label="Réserver Aquarelle créative au 06 68 98 34 54"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 68 98 34 54</small></span></a>
+</li><li class="ag" data-d="2026-12-09">
+  <div class="ag-date"><span>Mer</span><b>9</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Créations végétales</h3><p class="who">avec Anahi Berger – Ceibo</p>
+    <p class="meta">13h – 14h30 · 15 € · Enfants dès 6 ans</p></div>
+  <a class="ag-book" href="tel:+33766110776" aria-label="Réserver Créations végétales au 07 66 11 07 76"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>07 66 11 07 76</small></span></a>
+</li><li class="ag" data-d="2026-12-09">
+  <div class="ag-date"><span>Mer</span><b>9</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Aquarelle créative</h3><p class="who">avec Haïfa Bonnevie</p>
+    <p class="meta">14h – 16h · 15 € · Ados et adultes</p></div>
+  <a class="ag-book" href="tel:+33668983454" aria-label="Réserver Aquarelle créative au 06 68 98 34 54"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 68 98 34 54</small></span></a>
+</li><li class="ag" data-d="2026-12-13">
+  <div class="ag-date"><span>Dim</span><b>13</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Laine feutrée</h3><p class="who">avec Anne Lavelle</p>
+    <p class="meta">10h – 12h · 30 € · enfant 15 € · Boules de Noël et cadeaux originaux</p></div>
+  <a class="ag-book" href="tel:+33608039585" aria-label="Réserver Laine feutrée au 06 08 03 95 85"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 08 03 95 85</small></span></a>
+</li><li class="ag" data-d="2026-12-13">
+  <div class="ag-date"><span>Dim</span><b>13</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Aquarelle créative</h3><p class="who">avec Haïfa Bonnevie</p>
+    <p class="meta">14h – 16h · 15 € · Ados et adultes</p></div>
+  <a class="ag-book" href="tel:+33668983454" aria-label="Réserver Aquarelle créative au 06 68 98 34 54"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 68 98 34 54</small></span></a>
+</li><li class="ag" data-d="2026-12-14">
+  <div class="ag-date"><span>Lun</span><b>14</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Peinture japonaise (Sumi-e)</h3><p class="who">avec Estelle Grisot</p>
+    <p class="meta">10h – 12h30 · 30 € · Création de cartes de vœux</p></div>
+  <a class="ag-book" href="tel:+33686039585" aria-label="Réserver Peinture japonaise (Sumi-e) au 06 86 03 95 85"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 86 03 95 85</small></span></a>
+</li><li class="ag" data-d="2026-12-14">
+  <div class="ag-date"><span>Lun</span><b>14</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Poterie</h3><p class="who">avec Virginie Loyer – Tarrataterre</p>
+    <p class="meta">13h30 – 15h30 · 30 € · Séance adultes</p></div>
+  <a class="ag-book" href="tel:+33602216518" aria-label="Réserver Poterie au 06 02 21 65 18"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 02 21 65 18</small></span></a>
+</li><li class="ag" data-d="2026-12-16">
+  <div class="ag-date"><span>Mer</span><b>16</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Créations végétales</h3><p class="who">avec Anahi Berger – Ceibo</p>
+    <p class="meta">13h – 14h30 · 15 € · Enfants dès 6 ans</p></div>
+  <a class="ag-book" href="tel:+33766110776" aria-label="Réserver Créations végétales au 07 66 11 07 76"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>07 66 11 07 76</small></span></a>
+</li><li class="ag" data-d="2026-12-23">
+  <div class="ag-date"><span>Mer</span><b>23</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Aquarelle créative</h3><p class="who">avec Haïfa Bonnevie</p>
+    <p class="meta">14h – 16h · 15 € · Thème Noël</p></div>
+  <a class="ag-book" href="tel:+33668983454" aria-label="Réserver Aquarelle créative au 06 68 98 34 54"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 68 98 34 54</small></span></a>
+</li><li class="ag" data-d="2026-12-27">
+  <div class="ag-date"><span>Dim</span><b>27</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Poterie</h3><p class="who">avec Virginie Loyer – Tarrataterre</p>
+    <p class="meta">13h30 – 14h30 · 15 € · Séance enfants</p></div>
+  <a class="ag-book" href="tel:+33602216518" aria-label="Réserver Poterie au 06 02 21 65 18"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 02 21 65 18</small></span></a>
+</li><li class="ag" data-d="2026-12-30">
+  <div class="ag-date"><span>Mer</span><b>30</b><span>déc.</span></div>
+  <div class="ag-txt"><h3>Aquarelle créative</h3><p class="who">avec Haïfa Bonnevie</p>
+    <p class="meta">14h – 16h · 15 € · Thème Noël</p></div>
+  <a class="ag-book" href="tel:+33668983454" aria-label="Réserver Aquarelle créative au 06 68 98 34 54"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver<small>06 68 98 34 54</small></span></a>
+</li></ul><div class="ag-empty" hidden><p><b>Les ateliers de ce mois sont terminés.</b> Le prochain programme arrive très bientôt : suivez-nous sur <a href="https://instagram.com/caverne_aux_merveilles_embrun/" target="_blank" rel="noopener">Instagram</a> ou appelez la boutique au 06 08 03 95 85.</p></div></div><script>{const t=new Date();const today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');document.querySelectorAll('.agenda').forEach(l=>{let n=0;const lim=+l.dataset.limit||99;l.querySelectorAll('.ag').forEach(r=>{if(r.dataset.d<today||n>=lim)r.remove();else n++});if(!n)l.nextElementSibling.hidden=false})}</script>
+    <div class="howto"><h3>Comment réserver ?</h3><p>Chaque atelier se réserve directement auprès de l’artisan, au numéro indiqué sur le bouton « Réserver ». Vous pouvez aussi appeler la boutique au <a href="tel:+33608039585">06 08 03 95 85</a> ou passer nous voir du mardi au samedi. Les places sont limitées pour garder des groupes à taille humaine.</p></div>
+  </div>
+</section>
+
+<section class="offers-band">
+  <img class="liane" src="../images/liane-beige.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="block-head"><h2 class="h1">Les ateliers par créateur</h2><p>Ce que chacun propose tout au long de l'année.</p></div>
+    <div class="offers"><article class="offer" id="aquarelle">
+  <div class="offer-img"><img src="../images/aquarelle-atelier-rue.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Haïfa Bonnevie</p>
+    <h3>Aquarelle créative</h3>
+    <p>Un tableau au format A5 sur le thème de votre choix, guidé pas à pas : techniques, essais d&#x27;aplats et de dégradés, croquis puis mise en couleur. Été comme hiver, un vrai moment de déconnexion.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd>2 h</dd></div><div><dt>Public</dt><dd>Ados et adultes</dd></div><div><dt>Tarif</dt><dd>15 € / personne</dd></div><div><dt>Matériel</dt><dd>Matériel fourni</dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33668983454"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 68 98 34 54</small></a><a class="link" href="aquarelle-libre-creative-avec-haifa-bonnevie/">Le programme détaillé →</a><a class="link" href="../galerie/haifa-bonnevie-aquarelles-botaniques/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="laine">
+  <div class="offer-img"><img src="../images/laine-ete-03.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Anne Lavelle</p>
+    <h3>Laine feutrée</h3>
+    <p>Plonger les mains dans la laine colorée et apprendre les gestes du feutrage : boules de Noël, cadeaux originaux, petites pièces ou mobiles multicolores.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd>2 h</dd></div><div><dt>Public</dt><dd>Petits et grands</dd></div><div><dt>Tarif</dt><dd>30 € adulte · 15 € enfant</dd></div><div><dt>Matériel</dt><dd>Matériel fourni</dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33608039585"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 08 03 95 85</small></a><a class="link" href="atelier-enchanteur-de-laine-feutree-d-anne-un-moment-creatif-pour-petits-et-grands/">Retour en images →</a><a class="link" href="../galerie/anne-la-vie-en-couleurs-laine-feutree/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="poterie">
+  <div class="offer-img"><img src="../images/atelier-tarataterre-toi-modeleur-de-citrouilles-en-argile-01.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Virginie Loyer – Tarrataterre</p>
+    <h3>Poterie</h3>
+    <p>Donner forme à l&#x27;argile avec les conseils d&#x27;une tourneuse passionnée. Séances enfants et adultes ; chaque création est cuite puis récupérée.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd>1 h enfants · 2 h adultes</dd></div><div><dt>Public</dt><dd>Enfants et adultes</dd></div><div><dt>Tarif</dt><dd>30 € adulte · 15 € enfant</dd></div><div><dt>Matériel</dt><dd>Terre fournie</dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33602216518"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 02 21 65 18</small></a><a class="link" href="atelier-tarataterre-toi-modeleur-de-citrouilles-en-argile/">Retour en images →</a><a class="link" href="../galerie/tarrataterre-virginie-loyer/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="sumie">
+  <div class="offer-img"><img src="../images/estelle-grisot-artiste-peintre-enseignante-02.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Estelle Grisot</p>
+    <h3>Peinture japonaise (Sumi-e)</h3>
+    <p>L&#x27;art de l&#x27;encre japonaise : le geste, la spontanéité et la transparence, pour créer ses propres cartes de vœux.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd>2 h 30</dd></div><div><dt>Public</dt><dd>Adultes</dd></div><div><dt>Tarif</dt><dd>30 € / adulte</dd></div><div><dt>Matériel</dt><dd><span class="tbd">à préciser</span></dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33686039585"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 86 03 95 85</small></a><a class="link" href="../galerie/estelle-grisot-artiste-peintre-enseignante/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="cyanotype">
+  <div class="offer-img"><img src="../images/cyanotype-atelier.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Claire – Cyantasia</p>
+    <h3>Cyanotype</h3>
+    <p>Découvrir le cyanotype, ce tirage photographique du XIXe siècle qui révèle au soleil des empreintes blanches sur fond bleu : herbes, fleurs, fougères et dentelles composent cartes, marque-pages et petits tableaux à rapporter chez soi.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Public</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Tarif</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Matériel</dt><dd>Matériel fourni</dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33608039585"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 08 03 95 85</small></a><a class="link" href="../galerie/cyantasia/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="vegetal">
+  <div class="offer-img"><img src="../images/vegetal.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Anahi Berger – Ceibo</p>
+    <h3>Créations végétales</h3>
+    <p>Glands, mousses, écorces et feuilles séchées deviennent de petits personnages et décorations de saison.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd>1 h 30</dd></div><div><dt>Public</dt><dd>Enfants dès 6 ans</dd></div><div><dt>Tarif</dt><dd>15 €</dd></div><div><dt>Matériel</dt><dd><span class="tbd">à préciser</span></dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33766110776"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>07 66 11 07 76</small></a><a class="link" href="../galerie/ceibo-artisane-cueilleuse/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="plantes">
+  <div class="offer-img"><img src="../images/ceibo-artisane-cueilleuse-02.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Ceibo, artisane cueilleuse</p>
+    <h3>Balade plantes sauvages</h3>
+    <p>Partir à la rencontre des plantes comestibles et médicinales : les reconnaître, les identifier et comprendre leurs usages.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Public</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Tarif</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Matériel</dt><dd><span class="tbd">à préciser</span></dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33608039585"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 08 03 95 85</small></a><a class="link" href="../galerie/ceibo-artisane-cueilleuse/">Découvrir son univers →</a></div>
+  </div>
+</article><article class="offer" id="bois">
+  <div class="offer-img"><img src="../images/la-fabrication-de-balais-de-sorciere-tom-le-menuisier-01.jpg" alt="" loading="lazy"></div>
+  <div class="offer-body">
+    <p class="kicker">avec Tom, menuisier</p>
+    <h3>Atelier bois</h3>
+    <p>Bois naturel, brindilles, ficelles et cordes : fabriquer un objet en bois de ses mains, comme les célèbres balais de sorcière d&#x27;Halloween.</p>
+    <dl class="facts"><div><dt>Durée</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Public</dt><dd>Enfants et adultes</dd></div><div><dt>Tarif</dt><dd><span class="tbd">à préciser</span></dd></div><div><dt>Matériel</dt><dd>Matériel fourni</dd></div></dl>
+    <div class="offer-actions"><a class="btn btn-tel" href="tel:+33608039585"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Réserver</span><small>06 08 03 95 85</small></a><a class="link" href="la-fabrication-de-balais-de-sorciere-tom-le-menuisier/">Retour en images →</a></div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2 class="h1">Retour sur nos ateliers</h2><p>Quelques souvenirs des ateliers passés, pour vous donner une idée de ce qui vous attend.</p></div>
+  <div class="journal"><a class="post" href="fleurs-en-crepon-avec-haifa-bonnevie/">
+  <img src="../images/crepon-03.jpg" alt="" loading="lazy">
+  <span class="date"></span><span class="p-title">Fleurs en papier crépon avec Haïfa Bonnevie</span></a><a class="post" href="atelier-enchanteur-de-laine-feutree-d-anne-un-moment-creatif-pour-petits-et-grands/">
+  <img src="../images/laine-ete-03.jpg" alt="" loading="lazy">
+  <span class="date">5 novembre 2024</span><span class="p-title">Atelier enchanteur de laine feutrée d&#x27;Anne : un moment créatif pour petits et grands</span></a><a class="post" href="la-fabrication-de-balais-de-sorciere-tom-le-menuisier/">
+  <img src="../images/balais-facade.jpg" alt="" loading="lazy">
+  <span class="date">21 octobre 2024</span><span class="p-title">La fabrication de balais de sorcière, Tom le menuisier</span></a><a class="post" href="atelier-tarataterre-toi-modeleur-de-citrouilles-en-argile/">
+  <img src="../images/atelier-tarataterre-toi-modeleur-de-citrouilles-en-argile-01.jpg" alt="" loading="lazy">
+  <span class="date">21 octobre 2024</span><span class="p-title">Atelier : Tarataterre, toi Modeleur de citrouilles en argile</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <img class="liane" src="../images/liane-fonce.png" alt="" aria-hidden="true">
+  <div class="footer-in">
+    <div class="footer-cols">
+      <div><h3>La Caverne aux Merveilles</h3><p>Boutique associative de créateurs des Hautes-Alpes</p><p>73, rue de la Liberté<br>05200 Embrun</p></div>
+      <div><h3>Horaires</h3><p>Du mardi au samedi<br>10h – 12h30 et 14h30 – 19h<br>Dimanche et lundi : fermé</p></div>
+      <div><h3>Contact</h3><p><a href="tel:+33608039585">06 08 03 95 85</a><br><a href="mailto:an.nat.lav@gmail.com">an.nat.lav@gmail.com</a></p>
+        <p class="socials"><a href="https://facebook.com/profile.php?id=100090816190372" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.7l.3-3z"/></svg></a><a href="https://instagram.com/caverne_aux_merveilles_embrun/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.6 3.8 3.8S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-6 .4s-4.7.1-6-.4A3.3 3.3 0 0 1 4.2 18c-.5-1.3-.4-4.3-.4-6s-.1-4.7.4-6A3.3 3.3 0 0 1 6 4.2c1.3-.5 4.3-.4 6-.4s4.7-.1 6 .4A3.3 3.3 0 0 1 19.8 6c.5 1.3.4 4.3.4 6s.1 4.7-.4 6z"/></svg></a></p></div>
+    </div>
+    <p class="copy">© 2024 – 2026 La Caverne aux Merveilles · Embrun</p>
+  </div>
+</footer>
+<script>{const b=document.querySelector('.burger');b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'))}</script>
+</body>
+</html>

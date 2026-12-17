@@ -1,0 +1,6 @@
+__pycache__/
+*.png
+!site/**/*.png
+shot-*.png
+small-*.jpg
+preview/

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarrataterre | La Caverne aux Merveilles</title>
+<meta name="description" content="Passionnée par la nature, Virginie puise son inspiration dans l’environnement qui l’entoure. Elle façonne des pièces utilitaires en grès de haute températu">
+<meta property="og:title" content="Tarrataterre | La Caverne aux Merveilles">
+<meta property="og:description" content="Passionnée par la nature, Virginie puise son inspiration dans l’environnement qui l’entoure. Elle façonne des pièces utilitaires en grès de haute températu">
+<meta property="og:image" content="../../images/accueil-05.jpg">
+<link rel="icon" href="../../images/favicon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="">
+<a class="skip" href="#contenu">Passer au contenu principal</a>
+<div class="saison-band" id="saison-band"><span class="nb-star">✦</span><p id="saison-txt"></p><span class="nb-star">✦</span></div>
+<div class="noel-sky" aria-hidden="true"></div>
+<script>{
+// Décor du mois : choisi automatiquement selon la date du jour
+const C={red:'#a3262a',vert:'#4a5a3c',ocre:'#b98f3e',mousse:'#7d8f55',eau:'#5d8a80',marron:'#6e4f36',rouille:'#9a5a2e',lav:'#7b6aa0',ciel:'#4f7894'};
+const svg=(b,v='0 0 24 24')=>`<svg viewBox="${v}" width="100%" height="100%">${b}</svg>`;
+const S={
+ star:()=>'✦',
+ flake:()=>svg('<g stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/></g>'),
+ gift:c=>svg(`<rect x="3" y="9" width="18" height="12" rx="1.5" fill="${c}"/><rect x="2" y="6" width="20" height="4.5" rx="1" fill="${c}"/><rect x="10.6" y="6" width="2.8" height="15" fill="#e2c983"/><path d="M12 6c-1.8-3.4-5.6-3.2-4.7-.6.5 1.2 2.8.8 4.7.6zm0 0c1.8-3.4 5.6-3.2 4.7-.6-.5 1.2-2.8.8-4.7.6z" fill="#e2c983"/>`),
+ ski:c=>svg(`<path d="M3 20L20 3" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M7 21L21 7" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M18.5 2.5l2 2M20.5 6.5l1.5 1.5" stroke="#fff" stroke-width="1.6"/>`),
+ luge:c=>svg(`<path d="M3 15h16c2 0 3-1.5 2.5-3" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="5" y="10" width="13" height="3" rx="1" fill="${c}"/><path d="M7 13v2M16 13v2" stroke="${c}" stroke-width="1.6"/>`),
+ egg:c=>svg(`<ellipse cx="12" cy="13" rx="7" ry="9" fill="${c}"/><path d="M5.5 12c2-2 4 2 6.5 0s4.5-2 6.5 0" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="9" cy="17" r="1" fill="#fff"/><circle cx="15" cy="17" r="1" fill="#fff"/>`),
+ fleur:c=>svg(`<g fill="${c}"><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15.5" cy="18" r="4"/><circle cx="8.5" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle cx="12" cy="13" r="3" fill="#f3d27a"/>`),
+ petale:c=>svg(`<path d="M12 3c5 4 5 12 0 18C7 15 7 7 12 3z" fill="${c}" opacity=".85"/>`),
+ soleil:()=>svg('<circle cx="12" cy="12" r="5" fill="#f3c64a"/><g stroke="#f3c64a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>'),
+ lavande:()=>svg('<path d="M12 23V8" stroke="#6f8a4c" stroke-width="1.5"/><g fill="#8c78b8"><ellipse cx="12" cy="3" rx="1.6" ry="2.2"/><ellipse cx="10.6" cy="6" rx="1.6" ry="2.2"/><ellipse cx="13.4" cy="6" rx="1.6" ry="2.2"/><ellipse cx="10.6" cy="9.4" rx="1.6" ry="2.2"/><ellipse cx="13.4" cy="9.4" rx="1.6" ry="2.2"/></g>'),
+ champi:c=>svg(`<path d="M3 12c0-5 4-8 9-8s9 3 9 8z" fill="${c}"/><circle cx="8" cy="8.5" r="1.3" fill="#f8f1e0"/><circle cx="14" cy="7" r="1.1" fill="#f8f1e0"/><circle cx="17" cy="10" r="1" fill="#f8f1e0"/><path d="M9.5 12h5l.8 8.5c0 1-1.4 1.5-3.3 1.5s-3.3-.5-3.3-1.5z" fill="#efe4cc"/>`),
+ feuille:c=>svg(`<path d="M12 2c6 4 8 10 3 17-1 1.5-5 1.5-6 0C4 12 6 6 12 2z" fill="${c}"/><path d="M12 4v18" stroke="#5a3a1e" stroke-width="1" opacity=".6"/>`),
+};
+const T={
+ 1:{bg:C.vert,txt:'<b>Bonne année 2027 !</b> Que cette nouvelle année soit belle, douce… et faite main.',items:[['flake',null,4],['star',null,1]]},
+ 2:{bg:C.ciel,txt:'<b>Vive la glisse !</b> Entre deux descentes, venez vous réchauffer au fond de la caverne.',items:[['flake',null,3],['ski',C.rouille,1],['luge',C.red,1]]},
+ 4:{bg:C.ocre,txt:'<b>Joyeuses Pâques !</b> Partez à la chasse aux trésors faits main à la boutique.',items:[['egg',C.red,1],['egg',C.eau,1],['egg',C.mousse,1],['fleur','#f2a7b5',1]]},
+ 5:{bg:C.mousse,txt:'<b>Le printemps fleurit à la caverne !</b> Couleurs, fleurs et nouvelles créations vous attendent.',items:[['fleur','#f2a7b5',1],['fleur','#f3d27a',1],['petale','#e98aa0',2],['petale','#b9c58f',1]]},
+ 7:{bg:C.eau,txt:'<b>Bel été à Embrun !</b> Lac, trail, Embrunman, marchés et lavande… faites une pause artisanale à la boutique.',items:[['soleil',null,1],['lavande',null,2],['petale','#8c78b8',1]]},
+ 9:{bg:C.marron,txt:'<b>C’est la rentrée… et la saison des champignons !</b> Venez cueillir de belles idées à la caverne.',items:[['champi',C.red,1],['champi','#a0703c',1],['feuille','#c58b2e',1]]},
+ 10:{bg:C.rouille,txt:'<b>L’automne s’installe dans la caverne.</b> Feuilles dorées et créations chaleureuses pour les jours plus frais.',items:[['feuille','#c58b2e',1],['feuille','#a3452a',1],['feuille','#d6a84a',1],['champi','#a0703c',.4]]},
+ 12:{bg:C.red,txt:'<b>Joyeuses fêtes de fin d’année !</b> À la boutique, des cadeaux qui font deux heureux : vous, et celui qui les a créés.',items:[['star',null,2],['gift',C.red,1],['gift',C.vert,1],['gift',C.ocre,1]]},
+};
+const MAP={1:1,2:2,3:2,4:4,5:5,6:5,7:7,8:7,9:9,10:10,11:10,12:12};
+window.saison=m=>{
+ const t=T[MAP[m]],band=document.getElementById('saison-band'),sky=document.querySelector('.noel-sky');
+ band.style.background=t.bg;document.getElementById('saison-txt').innerHTML=t.txt;sky.innerHTML='';
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const pool=[];t.items.forEach(([k,c,w])=>{for(let i=0;i<w*4;i++)pool.push([k,c])});
+ for(let i=0;i<24;i++){const [k,c]=pool[Math.floor(Math.random()*pool.length)];const e=document.createElement('span');
+  e.className='fall '+(k==='star'?'star':'obj')+(k==='flake'?' flake':'');e.style.left=Math.random()*100+'%';
+  e.style.animationDuration=(9+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*16)+'s';
+  const sz=k==='star'?6+Math.random()*9:k==='flake'?8+Math.random()*10:13+Math.random()*10;e.style.width=e.style.height=sz+'px';
+  if(k==='star'){e.textContent='✦';e.style.fontSize=sz+'px'}else e.innerHTML=S[k](c);sky.appendChild(e)}
+};
+saison(new Date().getMonth()+1);
+}</script>
+<header class="site-header">
+  <a class="logo" href="../../"><img src="../../images/logo.png" alt="La Caverne aux Merveilles" width="505" height="150"></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav><ul><li><a href="../../">Accueil</a></li><li><a href="../../galerie/" aria-current=page>Nos créateurs</a></li><li><a href="../../ateliers/">Ateliers</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+</header>
+<main id="contenu">
+<article class="wrap article">
+  <p class="crumbs"><a href="../../">Accueil</a> › <a href="../">Nos créateurs</a> › <a href="../#terre-bois">Terre, bois &amp; sculpture</a></p>
+  <div class="article-grid">
+    <div class="arch tall"><img src="../../images/tarrataterre-stand-01.jpg" alt="Tarrataterre"></div>
+    <div class="text">
+      <p class="kicker">Terre, bois &amp; sculpture · Savines-le-Lac</p>
+      <h1>Tarrataterre</h1><p class="job">Virginie Loyer, potière</p>
+      <p>Passionnée par la nature, <strong>Virginie</strong> puise son inspiration dans l’environnement qui l’entoure. Elle façonne des pièces utilitaires en <strong>grès</strong> de <strong>haute température (1260 °C)</strong> et crée des œuvres <strong>décoratives</strong> uniques en <strong>sigillée</strong>, où la magie du feu opère. <strong>Tourneuse</strong> talentueuse et <strong>joueuse</strong> avec les éléments, elle utilise un <strong>tour à pied</strong> pour travailler ses pièces, qu’elle fait cuire au gaz ou au feu de bois.</p>
+<p>En tant <strong>qu’éducatrice</strong>, <strong>terre-thérapeute</strong> et <strong>doula</strong>, <strong>Virginie</strong> guide chacun à explorer son <strong>potentiel créatif</strong> à travers des accompagnements <strong>personnalisés</strong>, des <strong>ateliers</strong> pour parents et enfants, des femmes <strong>enceintes</strong>, et des adultes.</p>
+<p>Elle collabore également avec <strong>Rabot des bois</strong> pour des <strong>créations originales</strong>, telles que des <strong>théières</strong> mêlant <strong>terre et bois</strong>. Toujours en quête <strong>d’innovation</strong>, elle travaille actuellement sur de nouveaux <strong>émaux</strong> à base de <strong>cendres</strong> et de <strong>terre</strong> <strong>sigillée</strong> pour sa prochaine collection.</p>
+<p><strong>Son atelier,</strong> situé à <strong>Savines-le-lac</strong>, est <strong>ouvert au public</strong>. Des <strong>formations</strong>, <strong>stages</strong> et <strong>cours</strong> y sont proposés, et plus d’informations sont disponibles sur son <strong>site <a target="_blank" rel="noopener" href="https://www.arteralya.fr/">www.arteralya.fr</a></strong></p><h2>À la boutique</h2><p>Sur son stand, ses pièces en grès aux éclaboussures turquoise et brunes : <strong>bols, mugs, gobelets, vases, pichets, assiettes</strong>, coupelles en forme de feuille, porte-savons, théières et petites maisons lanternes. Et pour offrir une expérience, Virginie propose aussi des <strong>bons cadeaux pour un atelier de poterie</strong> (adulte, duo ou parent-enfant).</p><p>À côté de la poterie, vous trouverez les douceurs de la microferme florale <a href="../arteralya-ferme-florale/"><strong>Arteralya</strong></a>, à Savines-le-Lac.</p>
+      <div class="callout"><p class="kicker">Atelier</p><h3>Poterie</h3><p>Donner forme à l&#x27;argile avec les conseils d&#x27;une tourneuse passionnée. Séances enfants et adultes ; chaque création est cuite puis récupérée.</p><a class="link" href="../../ateliers/#poterie">Dates et réservation →</a></div>
+    </div>
+  </div>
+  <h2 class="photos-title">En images</h2><div class="photos"><a href="../../images/tarrataterre-stand-02.jpg" target="_blank"><img src="../../images/tarrataterre-stand-02.jpg" alt="" loading="lazy"></a><a href="../../images/tarrataterre-virginie-loyer-01.jpg" target="_blank"><img src="../../images/tarrataterre-virginie-loyer-01.jpg" alt="" loading="lazy"></a><a href="../../images/tarrataterre-virginie-loyer-02.jpg" target="_blank"><img src="../../images/tarrataterre-virginie-loyer-02.jpg" alt="" loading="lazy"></a><a href="../../images/tarrataterre-virginie-loyer-03.jpg" target="_blank"><img src="../../images/tarrataterre-virginie-loyer-03.jpg" alt="" loading="lazy"></a><a href="../../images/tarrataterre-virginie-loyer-04.jpg" target="_blank"><img src="../../images/tarrataterre-virginie-loyer-04.jpg" alt="" loading="lazy"></a></div>
+  <nav class="prevnext"><a href="../anne-vandenhove-sculptrice-ceramiste/">‹ Anne Vandenhove</a><a href="../en-vie-de-bois-diane-magallon-menuisiere-ebeniste/">En Vie de Bois ›</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <img class="liane" src="../../images/liane-fonce.png" alt="" aria-hidden="true">
+  <div class="footer-in">
+    <div class="footer-cols">
+      <div><h3>La Caverne aux Merveilles</h3><p>Boutique associative de créateurs des Hautes-Alpes</p><p>73, rue de la Liberté<br>05200 Embrun</p></div>
+      <div><h3>Horaires</h3><p>Du mardi au samedi<br>10h – 12h30 et 14h30 – 19h<br>Dimanche et lundi : fermé</p></div>
+      <div><h3>Contact</h3><p><a href="tel:+33608039585">06 08 03 95 85</a><br><a href="mailto:an.nat.lav@gmail.com">an.nat.lav@gmail.com</a></p>
+        <p class="socials"><a href="https://facebook.com/profile.php?id=100090816190372" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.7l.3-3z"/></svg></a><a href="https://instagram.com/caverne_aux_merveilles_embrun/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.6 3.8 3.8S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-6 .4s-4.7.1-6-.4A3.3 3.3 0 0 1 4.2 18c-.5-1.3-.4-4.3-.4-6s-.1-4.7.4-6A3.3 3.3 0 0 1 6 4.2c1.3-.5 4.3-.4 6-.4s4.7-.1 6 .4A3.3 3.3 0 0 1 19.8 6c.5 1.3.4 4.3.4 6s.1 4.7-.4 6z"/></svg></a></p></div>
+    </div>
+    <p class="copy">© 2024 – 2026 La Caverne aux Merveilles · Embrun</p>
+  </div>
+</footer>
+<script>{const b=document.querySelector('.burger');b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'))}</script>
+</body>
+</html>
