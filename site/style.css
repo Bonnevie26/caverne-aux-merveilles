@@ -377,9 +377,9 @@ body{position:relative}
 
 /* Le rouge du bandeau s'arrête au ras de la tige de la liane */
 .saison-band::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-7px;z-index:-1;background:var(--band,#a3262a);transition:background .4s;
-  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x;
-          mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x}
-@media(max-width:800px){.saison-band::before{bottom:-5.4px;-webkit-mask-size:100% calc(100% - 10.8px),371px 10.8px;mask-size:100% calc(100% - 10.8px),371px 10.8px}}
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x;
+          mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x}
+@media(max-width:800px){.saison-band::before{bottom:-5.4px;-webkit-mask-size:100% calc(100% - 9px),371px 10.8px;mask-size:100% calc(100% - 9px),371px 10.8px}}
 /* Album photo plein écran sur les fiches */
 .photos a{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(30,36,25,.97);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
