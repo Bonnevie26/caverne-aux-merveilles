@@ -770,4 +770,5 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'html'))):
 lines = [l.replace('/galerie/haifa-bonnevie-atelier-modestine-linge-de-maison/', '/galerie/haifa-bonnevie-aquarelles-botaniques/') for l in lines] + ['/galerie/haifa-bonnevie-atelier-modestine-linge-de-maison/*  /galerie/haifa-bonnevie-aquarelles-botaniques/  301']
 write('_redirects', '\n'.join(lines) + '\n')
 write('404.html', page('Page introuvable', '<section class="page-hero"><div class="wrap"><h1>Cette galerie de la caverne est vide…</h1><p>La page que vous cherchez n’existe plus.</p><a class="btn" href="/">Retour à l’accueil</a></div></section>', 0, ''))
+_p404 = os.path.join(SITE, '404.html'); _t = open(_p404, encoding='utf-8').read().replace('<head>', '<head><base href="/">', 1); open(_p404, 'w', encoding='utf-8').write(_t)
 print('Site généré :', SITE)
