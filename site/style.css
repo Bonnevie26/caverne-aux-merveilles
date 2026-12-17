@@ -145,7 +145,7 @@ strong,b{color:#3e3d35}
 .page-hero p:not(.kicker){max-width:40em;font-size:1.08rem;margin:0}
 
 /* Créateurs */
-.chips{display:flex;gap:10px;flex-wrap:wrap;padding-top:26px;padding-bottom:6px;position:sticky;top:44px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:5}
+.chips{display:flex;gap:10px;flex-wrap:wrap;padding-top:26px;padding-bottom:6px;position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:5}
 .chip{font-family:var(--menu);font-weight:600;font-size:1rem;border:1.5px solid #d8d2bf;background:#fff;color:var(--texte);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
 .chip:hover{border-color:var(--kaki)}
 .chip.on{background:var(--vert-f);border-color:var(--vert-f);color:var(--creme)}
@@ -168,8 +168,8 @@ strong,b{color:#3e3d35}
 .crumbs{font-size:.9rem;margin-bottom:24px}
 .crumbs a{color:var(--texte)}
 .article-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
-.arch.tall{aspect-ratio:3/4;position:sticky;top:70px}
-.lead{margin:0;position:sticky;top:70px}.lead img{width:100%;border-radius:6px}
+.arch.tall{aspect-ratio:3/4;position:sticky;top:30px}
+.lead{margin:0;position:sticky;top:30px}.lead img{width:100%;border-radius:6px}
 .article h1{color:var(--cave);margin-bottom:.1em}
 .job{font-family:var(--menu);font-weight:600;font-size:1.15rem;color:var(--kaki-f)}
 .text h2{font-size:2rem}
@@ -184,7 +184,7 @@ strong,b{color:#3e3d35}
 
 /* Ateliers */
 .month{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start;padding-top:60px;padding-bottom:40px}
-.poster{margin:0;position:sticky;top:70px;background:var(--vert);border-radius:18px;padding:34px 34px 16px;}
+.poster{margin:0;position:sticky;top:30px;background:var(--vert);border-radius:18px;padding:34px 34px 16px;}
 .poster img{border-radius:3px;margin:0 auto;transform:rotate(-1.2deg);box-shadow:0 2px 3px rgba(0,0,0,.2),0 24px 40px -14px rgba(0,0,0,.6);transition:transform .3s}
 .poster a:hover img{transform:rotate(0) scale(1.01)}
 .poster figcaption{text-align:center;font-size:.88rem;margin-top:16px;color:#e6ead9}
@@ -286,7 +286,7 @@ body.home .site-footer{margin-top:0}
 .site-footer{background:var(--beige);margin-top:0!important;padding-top:40px}
 body.home .site-footer{padding-top:0}
 /* Noël */
-.saison-band{background:#a3262a;color:#fbefe0;text-align:center;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:14px;position:sticky;top:0;z-index:20;box-shadow:0 4px 14px -8px rgba(0,0,0,.45);transition:background .4s}
+.saison-band{background:#a3262a;color:#fbefe0;text-align:center;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:20;padding-bottom:16px;box-shadow:0 4px 14px -8px rgba(0,0,0,.45);transition:background .4s}
 .saison-band p{margin:0;font-size:.98rem}
 .saison-band b{font-family:var(--titre);font-size:1.5rem;letter-spacing:.02em;color:#fff;margin-right:6px}
 .nb-star{color:#f3d27a;text-shadow:0 0 8px #f3d27a;animation:twinkle 2.4s ease-in-out infinite}
@@ -370,3 +370,7 @@ body{position:relative}
 .chip[data-f]:hover{filter:brightness(.97);border-color:var(--kaki)}
 .chip.on,.chip.on[data-f]{background:var(--vert-f);border-color:var(--vert-f);color:var(--creme);filter:none}
 .nouv.noel .nouv-txt .kicker{color:#d9b45a;font-size:1.05rem;letter-spacing:.06em;font-weight:600;text-shadow:0 1px 8px rgba(217,180,90,.35)}
+
+/* Liane le long du bandeau saisonnier (le bandeau reste en haut de page) */
+.saison-band::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:44px;background:url(images/guirlande.svg) 0 0/480px 44px repeat-x;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+@media(max-width:800px){.saison-band::after{height:34px;bottom:-16px;background-size:371px 34px}}
