@@ -1,0 +1,4 @@
+# Site statique : les pages sont déjà générées dans site/ (python3 build.py en local).
+[build]
+  publish = "site"
+  command = ""
