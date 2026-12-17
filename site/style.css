@@ -286,7 +286,7 @@ body.home .site-footer{margin-top:0}
 .site-footer{background:var(--beige);margin-top:0!important;padding-top:40px}
 body.home .site-footer{padding-top:0}
 /* Noël */
-.saison-band{background:#a3262a;color:#fbefe0;text-align:center;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:20;padding-bottom:16px;box-shadow:0 4px 14px -8px rgba(0,0,0,.45);transition:background .4s}
+.saison-band{background:#a3262a;color:#fbefe0;text-align:center;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:20;padding-bottom:16px;background:var(--beige);isolation:isolate}
 .saison-band p{margin:0;font-size:.98rem}
 .saison-band b{font-family:var(--titre);font-size:1.5rem;letter-spacing:.02em;color:#fff;margin-right:6px}
 .nb-star{color:#f3d27a;text-shadow:0 0 8px #f3d27a;animation:twinkle 2.4s ease-in-out infinite}
@@ -374,3 +374,9 @@ body{position:relative}
 /* Liane le long du bandeau saisonnier (le bandeau reste en haut de page) */
 .saison-band::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:44px;background:url(images/guirlande.svg) 0 0/480px 44px repeat-x;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 @media(max-width:800px){.saison-band::after{height:34px;bottom:-16px;background-size:371px 34px}}
+
+/* Le rouge du bandeau s'arrête au ras de la tige de la liane */
+.saison-band::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-7px;z-index:-1;background:var(--band,#a3262a);transition:background .4s;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x;
+          mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x}
+@media(max-width:800px){.saison-band::before{bottom:-5.4px;-webkit-mask-size:100% calc(100% - 10.8px),371px 10.8px;mask-size:100% calc(100% - 10.8px),371px 10.8px}}
