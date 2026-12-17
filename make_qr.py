@@ -32,19 +32,19 @@ for n,(slug,(nom,metier,th,lieu)) in enumerate(items):
     c.setLineWidth(.4); c.roundRect(x+m+1.6*mm,y+m+1.6*mm,T-2*m-3.2*mm,T-2*m-3.2*mm,3*mm,fill=0,stroke=1)
     cx=x+T/2
     # logo
-    LW=30*mm; LH=LW*lh/lw; c.drawImage(logo,cx-LW/2,y+T-m-4*mm-LH,LW,LH,mask='auto')
-    top=y+T-m-4*mm-LH-1*mm
+    LW=46*mm; LH=LW*lh/lw; c.drawImage(logo,cx-LW/2,y+T-m-3.5*mm-LH,LW,LH,mask='auto')
+    top=y+T-m-3.5*mm-LH+0.5*mm
     # noms
-    sz=fit(c,nom,'Amatic',24,T-16*mm); c.setFillColor(VERT); c.setFont('Amatic',sz); c.drawCentredString(cx,top-7*mm,nom)
+    sz=fit(c,nom,'Amatic',26,T-16*mm); c.setFillColor(VERT); c.setFont('Amatic',sz); c.drawCentredString(cx,top-9*mm,nom)
     sub=metier.split(',')[0] if (',' in metier and metier.split(',')[0]!=nom) else metier
-    sz2=fit(c,sub,'Alice',9.5,T-16*mm); c.setFillColor(MARRON); c.setFont('Alice',sz2); c.drawCentredString(cx,top-11.5*mm,sub)
+    sz2=fit(c,sub,'Alice',9.5,T-16*mm); c.setFillColor(MARRON); c.setFont('Alice',sz2); c.drawCentredString(cx,top-13.8*mm,sub)
     # QR
     url=f'https://{SITE}/galerie/{slug}/'
     q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,box_size=20,border=1); q.add_data(url); q.make(fit=True)
     img=q.make_image(fill_color='#3b4730',back_color='#ffffff').convert('RGB')
-    Q=40*mm; qy=y+m+15*mm
+    Q=30*mm; qy=y+m+16.5*mm
     c.drawImage(ImageReader(img),cx-Q/2,qy,Q,Q)
     # bas
-    c.setFillColor(KAKI); c.setFont('Josefin',8); c.drawCentredString(cx,y+m+10*mm,'Scannez pour découvrir son univers')
+    c.setFillColor(KAKI); c.setFont('Josefin',8); c.drawCentredString(cx,y+m+9.5*mm,'Scannez pour découvrir son univers')
     c.setFillColor(VERT); c.setFont('Alice',8); c.drawCentredString(cx,y+m+5.5*mm,SITE)
 c.save(); print(len(items),'cartes')

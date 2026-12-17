@@ -30,7 +30,7 @@ INFO = {
 # =====================================================================
 THEMES = [
     ('terre-bois',  'Terre, bois & sculpture', 'Céramique, poterie, ébénisterie et jouets façonnés à la main.'),
-    ('peinture',    'Peinture & illustration', 'Aquarelles, encres, toiles et cartes à offrir.'),
+    ('peinture',    'Peinture, photo & illustration', 'Aquarelles, encres, toiles, photos et cartes à offrir.'),
     ('textiles',    'Textiles & laine',        'Laine feutrée, tissus et pièces cousues main.'),
     ('metal-verre', 'Métal & verre',           'Couteaux forgés à la main et vitraux qui jouent avec la lumière.'),
     ('bijoux',      'Bijoux & accessoires',    'Bijoux, cyanotypes et petits accessoires uniques.'),
@@ -67,6 +67,16 @@ CREATEURS = {
     'arteralya-ferme-florale':               ('Arteralya', 'Microferme florale, douceurs bio', 'gourmandises', 'Savines-le-Lac'),
     'l-anthecime-magali':                    ('L’Anthécime', 'Magali, biscuiterie sucrée & salée', 'gourmandises', 'Vinon-sur-Verdon'),
     'les-abeilles-de-lucie':                 ('Les abeilles de Lucie', 'Lucie Gantes, apicultrice', 'gourmandises', 'L’Épine'),
+    'kreativ-macrame-kristina-lillethun': ('Kreativ Macramé', 'Kristina Lillethun, macramé', 'textiles', ''),
+    'une-coccinelle-sur-un-fil-sandra-moreno-mayor': ('Une Coccinelle sur un Fil', 'Sandra Moreno Mayor, couture', 'textiles', ''),
+    'crycina-christine-zoonekyndt': ('Crycina', 'Christine Zoonekyndt, sacs en liège', 'bijoux', ''),
+    'damelo-elodie-villain': ('Damelo', 'Élodie Villain, créations en bois', 'terre-bois', ''),
+    'le-rabot-des-bois-tom-minaudo': ('Le Rabot des Bois', 'Tom Minaudo, menuisier créateur', 'terre-bois', ''),
+    'didier-mesange-peintre': ('Didier Mésange', 'Peintre', 'peinture', ''),
+    'mathis-neuhauser-photographe-animalier': ('Mathis Neuhauser', 'Photographe animalier', 'peinture', ''),
+    'marie-christine-jacot-peintre': ('Marie-Christine Jacot', 'Peintre', 'peinture', ''),
+    'la-fee-des-delices-jihanne': ('La Fée des Délices', 'Jihanne, tisanes & cosmétiques', 'bien-etre', ''),
+    'les-sens-de-violette-violette-lyons': ('Les Sens de Violette', 'Violette Lyons, huiles & cosmétiques', 'bien-etre', ''),
 }
 
 # =====================================================================
@@ -105,7 +115,7 @@ ATELIERS = [
          photo='ceibo-artisane-cueilleuse-02.jpg',
          texte="Partir à la rencontre des plantes comestibles et médicinales : les reconnaître, les identifier et comprendre leurs usages.",
          duree=None, public=None, tarif=None, materiel=None, article=None),
-    dict(id='bois', titre='Atelier bois', createur='Tom, menuisier', tel=None, fiche=None,
+    dict(id='bois', titre='Atelier bois', createur='Tom – Le Rabot des Bois', tel=None, fiche='le-rabot-des-bois-tom-minaudo',
          photo='la-fabrication-de-balais-de-sorciere-tom-le-menuisier-01.jpg',
          texte="Bois naturel, brindilles, ficelles et cordes : fabriquer un objet en bois de ses mains, comme les célèbres balais de sorcière d'Halloween.",
          duree=None, public='Enfants et adultes', tarif=None, materiel='Matériel fourni',
@@ -287,6 +297,28 @@ arts.append(dict(section='galerie', slug='l-anthecime-magali', title='L’Anthé
           '<p><strong>Les gourmandises de L’Anthécime</strong> · Magali · <a href="https://anthecime.fr">anthecime.fr</a> · Instagram <a href="https://www.instagram.com/anthecime/">@anthecime</a></p>'],
     images=['anthecime-%02d.jpg' % i for i in range(1, 5)]))
 covers['l-anthecime-magali'] = 'anthecime-01.jpg'
+# --- Créateurs dont les photos arrivent bientôt ---
+arts.append(dict(section='galerie', slug='kreativ-macrame-kristina-lillethun', title='Kreativ Macramé', date='', body=['<p><strong>Kristina Lillethun</strong> noue la corde de coton pour créer des pièces en <strong>macramé</strong> : suspensions, décorations murales et petits objets pour la maison, faits main avec patience, nœud après nœud.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['kreativ-macrame-kristina-lillethun'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='une-coccinelle-sur-un-fil-sandra-moreno-mayor', title='Une Coccinelle sur un Fil', date='', body=['<p><strong>Sandra Moreno Mayor</strong> imagine et coud à la main des <strong>créations textiles</strong> colorées sous le nom d’<strong>Une Coccinelle sur un Fil</strong>.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['une-coccinelle-sur-un-fil-sandra-moreno-mayor'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='crycina-christine-zoonekyndt', title='Crycina', date='', body=['<p><strong>Christine Zoonekyndt</strong> crée des <strong>sacs et accessoires en liège</strong>, une matière naturelle, légère et résistante, qu’elle travaille à la main sous le nom de <strong>Crycina</strong>.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['crycina-christine-zoonekyndt'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='damelo-elodie-villain', title='Damelo', date='', body=['<p><strong>Élodie Villain</strong> façonne de jolies <strong>créations en bois</strong> sous le nom de <strong>Damelo</strong>, entre objets du quotidien et petites pièces décoratives.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['damelo-elodie-villain'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='le-rabot-des-bois-tom-minaudo', title='Le Rabot des Bois', date='', images=['tom-portrait.jpg', 'balais-facade.jpg', 'la-fabrication-de-balais-de-sorciere-tom-le-menuisier-01.jpg', 'la-fabrication-de-balais-de-sorciere-tom-le-menuisier-02.jpg'], body=['<p><strong>Tom</strong>, l’un des quatre fondateurs de la boutique, est <strong>menuisier créateur</strong>. Sous le nom du <strong>Rabot des Bois</strong>, il conçoit du <strong>mobilier</strong> et des <strong>structures en bois</strong>, d’intérieur comme d’extérieur, avec passion et dans le respect du bois et de la nature. Ses créations sont <strong>sur mesure</strong> et disponibles sur commande.</p><p>Il anime aussi des <strong>ateliers bois</strong> à la boutique, comme la fabrication des célèbres balais de sorcière : <a href="../../ateliers/la-fabrication-de-balais-de-sorciere-tom-le-menuisier/">retour en images</a>. Tom travaille aux côtés de Virginie, potière de <a href="../tarrataterre-virginie-loyer/">Tarrataterre</a>, et de leur microferme florale <a href="../arteralya-ferme-florale/">Arteralya</a>, à Savines-le-Lac.</p>']))
+covers['le-rabot-des-bois-tom-minaudo'] = 'tom-portrait.jpg'
+arts.append(dict(section='galerie', slug='didier-mesange-peintre', title='Didier Mésange', date='', body=['<p><strong>Didier Mésange</strong> est <strong>peintre</strong>. Ses <strong>toiles</strong> sont exposées à la boutique.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['didier-mesange-peintre'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='mathis-neuhauser-photographe-animalier', title='Mathis Neuhauser', date='', body=['<p><strong>Mathis Neuhauser</strong> est <strong>photographe animalier</strong>. Patience et affût lui permettent de saisir la <strong>faune sauvage des Hautes-Alpes</strong> dans des tirages à découvrir à la boutique.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['mathis-neuhauser-photographe-animalier'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='marie-christine-jacot-peintre', title='Marie-Christine Jacot', date='', body=['<p><strong>Marie-Christine Jacot</strong> est <strong>peintre</strong>. Ses <strong>œuvres</strong> sont à découvrir à la boutique.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['marie-christine-jacot-peintre'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='la-fee-des-delices-jihanne', title='La Fée des Délices', date='', body=['<p><strong>Jihanne</strong> prépare sous le nom de <strong>La Fée des Délices</strong> des <strong>tisanes</strong> et des <strong>cosmétiques</strong> aux plantes, avec soin et gourmandise.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['la-fee-des-delices-jihanne'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='les-sens-de-violette-violette-lyons', title='Les Sens de Violette', date='', body=['<p><strong>Violette Lyons</strong> élabore sous le nom des <strong>Sens de Violette</strong> des <strong>huiles alimentaires</strong> et des <strong>cosmétiques</strong> naturels.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+covers['les-sens-de-violette-violette-lyons'] = 'a-venir.jpg'
+
 arts.append(dict(section='galerie', slug='haifa-bonnevie-aquarelles-botaniques', title='Haïfa Bonnevie – Aquarelles botaniques', date='',
     body=['<p><em>Entre délicatesse botanique et poésie du vivant.</em></p>',
           '<p>Architecte d’intérieur et aquarelliste installée dans les montagnes des Hautes-Alpes, <strong>Haïfa Bonnevie</strong> a retrouvé le plaisir de l’aquarelle en observant la nature qui l’entoure. Les <strong>fleurs</strong> sont devenues son sujet de prédilection, aux côtés des <strong>oiseaux</strong> de nos montagnes : iris, magnolias, œillets, lys, ancolies, mésanges, grives…</p>',
@@ -520,6 +552,7 @@ POOL = {}
 for slug_, (nom_, metier_, th_, lieu_) in CREATEURS.items():
     a_ = ART.get(slug_)
     imgs_ = (a_['images'] if a_ else [])[:3] or ([covers[slug_]] if slug_ in covers else [])
+    imgs_ = [x for x in imgs_ if x != 'a-venir.jpg']
     if imgs_: POOL[slug_] = {'n': nom_, 'i': imgs_}
 POOL_JSON = html.escape(json.dumps(POOL, ensure_ascii=False), quote=True)
 theme_counts = {k: sum(1 for c in CREATEURS.values() if c[2] == k) for k, _, _ in THEMES}
@@ -534,7 +567,7 @@ univers = ''.join(f'''<a class="univers" href="galerie/#{k}">
 FONDATEURS = [
     ('Anne', 'Laine feutrée', "Experte en laine feutrée, elle crée des pièces délicates et colorées, inspirées par la nature et les textures.", 'galerie/anne-la-vie-en-couleurs-laine-feutree/', 'anne-portrait.jpg'),
     ('Virginie', 'Poterie', "Elle excelle dans l’art de la poterie, transformant la terre en œuvres sculpturales et utilitaires d’une grande finesse.", 'galerie/tarrataterre-virginie-loyer/', 'tarrataterre-virginie-loyer-02.jpg'),
-    ('Tom', 'Menuiserie', "Menuisier, il donne vie au bois et joue sur les textures, les formes et les couleurs pour des créations uniques.", 'ateliers/la-fabrication-de-balais-de-sorciere-tom-le-menuisier/', 'tom-portrait.jpg'),
+    ('Tom', 'Menuiserie', "Menuisier, il donne vie au bois et joue sur les textures, les formes et les couleurs pour des créations uniques.", 'galerie/le-rabot-des-bois-tom-minaudo/', 'tom-portrait.jpg'),
     ('Haïfa', 'Aquarelle botanique', "Architecte d’intérieur et aquarelliste, elle peint les fleurs et les oiseaux des Hautes-Alpes, entre délicatesse botanique et poésie du vivant.", 'galerie/haifa-bonnevie-aquarelles-botaniques/', 'haifa-portrait.jpg'),
 ]
 fondateurs = ''.join(f'''<a class="founder" href="{h}"><span class="framed r34 small"><span class="arch"><img src="images/{im}" alt="" loading="lazy"></span></span>
