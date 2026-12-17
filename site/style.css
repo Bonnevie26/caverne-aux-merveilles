@@ -380,3 +380,14 @@ body{position:relative}
   -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x;
           mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,url(images/bandeau-vague.svg) 0 100%/480px 14px repeat-x}
 @media(max-width:800px){.saison-band::before{bottom:-5.4px;-webkit-mask-size:100% calc(100% - 10.8px),371px 10.8px;mask-size:100% calc(100% - 10.8px),371px 10.8px}}
+/* Album photo plein écran sur les fiches */
+.photos a{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(30,36,25,.97);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:56px 70px;box-sizing:border-box;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 20px 50px -20px #000;transition:transform .2s;user-select:none;-webkit-user-drag:none}
+.lb button{position:absolute;background:rgba(248,245,236,.14);color:var(--creme);border:1px solid rgba(248,245,236,.35);border-radius:999px;width:48px;height:48px;font-size:2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(196,162,89,.5)}
+.lb-x{top:16px;right:16px}.lb-p{left:14px;top:50%;transform:translateY(-50%)}.lb-n{right:14px;top:50%;transform:translateY(-50%)}
+.lb-c{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--creme);font-family:var(--menu);margin:0;font-size:.95rem}
+@media(max-width:700px){.lb-stage{padding:60px 10px}.lb-p,.lb-n{top:auto;bottom:8px;transform:none}.lb-p{left:20px}.lb-n{right:20px}}
