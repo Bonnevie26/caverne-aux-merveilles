@@ -665,13 +665,16 @@ addEventListener('scroll',()=>{{if(!t)t=requestAnimationFrame(f)}},{{passive:tru
 
 <section class="suivre">
   <div class="wrap suivre-in">
+    <a class="ig-feed" href="{INFO['instagram']}" target="_blank" rel="noopener" aria-label="Voir notre Instagram">
+      <span class="ig-head"><img class="ig-avatar" src="images/logo.png" alt=""><span><b>caverne_aux_merveilles_embrun</b><small>Embrun · Hautes-Alpes</small></span><span class="ig-btn">Suivre</span></span>
+      <span class="ig-grid"><img src="images/th/boite-noel-01.jpg" alt="" loading="lazy"><img src="images/th/atelier-ellipse-02.jpg" alt="" loading="lazy"><img src="images/th/cyantasia-stand-03.jpg" alt="" loading="lazy"><img src="images/th/jardin-mylla-03.jpg" alt="" loading="lazy"><img src="images/th/aquarelle-atelier-sourires.jpg" alt="" loading="lazy"><img src="images/th/le-verre-autrement-01.jpg" alt="" loading="lazy"><img src="images/th/anne-laine-01.jpg" alt="" loading="lazy"><img src="images/th/mabelura-03.jpg" alt="" loading="lazy"><img src="images/th/abeilles-lucie-02.jpg" alt="" loading="lazy"></span>
+      <span class="ig-foot">{ICON_IG} Voir plus sur Instagram</span>
+    </a>
     <div class="suivre-txt">
-      <p class="kicker">Les coulisses de la caverne</p>
-      <h2 class="h1">Suivez-nous</h2>
+      <h2 class="h1 suivre-title"><img class="suivre-ico" src="images/icones/suivre.svg" alt="" width="64" height="64">Suivez-nous</h2>
       <p>Nouveaux créateurs, <strong>nouvelles pièces sur les étagères</strong>, ateliers du mois, petits moments de la boutique… On partage la vie de la caverne sur <strong>Instagram</strong> et <strong>Facebook</strong>. Venez y faire un tour, et n’hésitez pas à nous écrire un mot.</p>
       <p class="suivre-btns"><a class="btn" href="{INFO['instagram']}" target="_blank" rel="noopener">{ICON_IG} @caverne_aux_merveilles_embrun</a><a class="btn btn-light" href="{INFO['facebook']}" target="_blank" rel="noopener">{ICON_FB} La Caverne aux Merveilles</a></p>
     </div>
-    <a class="suivre-illu" href="{INFO['instagram']}" target="_blank" rel="noopener" aria-label="Voir notre Instagram"><img src="images/suivez-nous.svg" alt="Un petit téléphone d’où s’envolent les icônes Instagram et Facebook" width="400" height="380" loading="lazy"></a>
   </div>
 </section>
 

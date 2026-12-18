@@ -424,3 +424,25 @@ body{position:relative}
 @keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.suivre-illu img{animation:none}}
 @media(max-width:800px){.suivre-illu{max-width:300px}}
+/* Suivez-nous v2 : aperçu Instagram + icône */
+.suivre-in{grid-template-columns:1fr 1.1fr}
+.suivre-title{display:flex;align-items:center;gap:14px}
+.suivre-ico{width:64px;height:64px;flex:none}
+.ig-feed{display:block;background:#fff;border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(59,71,48,.10);text-decoration:none;color:var(--fonce);max-width:460px;justify-self:center;width:100%}
+.ig-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ig-avatar{width:48px;height:48px;border-radius:50%;object-fit:contain;background:var(--beige2);border:1px solid #e3ddcc;padding:3px}
+.ig-head b{display:block;font-family:var(--menu);font-size:.98rem}
+.ig-head small{display:block;font-size:.8rem;color:var(--kaki)}
+.ig-btn{margin-left:auto;background:var(--ocre);color:#fff;font-family:var(--menu);font-size:.9rem;padding:6px 16px;border-radius:999px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:10px;overflow:hidden}
+.ig-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:opacity .3s}
+.ig-feed:hover .ig-grid img{opacity:.92}
+.ig-foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-family:var(--menu);color:var(--vert-f);font-size:.95rem}
+.ig-foot svg{width:18px;height:18px}
+@media(max-width:800px){.suivre-in{grid-template-columns:1fr}.suivre-txt{order:-1}.suivre-ico{width:52px;height:52px}}
+/* Univers : 4 + 3 centrés */
+.univers-grid{grid-template-columns:repeat(8,1fr)}
+.univers-grid .univers{grid-column:span 2}
+.univers-grid .univers:nth-child(5){grid-column:2/span 2}
+@media(max-width:600px){.univers-grid{grid-template-columns:repeat(4,1fr)}.univers-grid .univers:nth-child(5){grid-column:span 2}.univers-grid .univers:last-child{grid-column:2/span 2}}
+.ig-head>span:nth-child(2){min-width:0;flex:1}.ig-head b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
