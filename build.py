@@ -671,9 +671,7 @@ addEventListener('scroll',()=>{{if(!t)t=requestAnimationFrame(f)}},{{passive:tru
       <p>Nouveaux créateurs, <strong>nouvelles pièces sur les étagères</strong>, ateliers du mois, petits moments de la boutique… On partage la vie de la caverne sur <strong>Instagram</strong> et <strong>Facebook</strong>. Venez y faire un tour, et n’hésitez pas à nous écrire un mot.</p>
       <p class="suivre-btns"><a class="btn" href="{INFO['instagram']}" target="_blank" rel="noopener">{ICON_IG} @caverne_aux_merveilles_embrun</a><a class="btn btn-light" href="{INFO['facebook']}" target="_blank" rel="noopener">{ICON_FB} La Caverne aux Merveilles</a></p>
     </div>
-    <a class="suivre-grid" href="{INFO['instagram']}" target="_blank" rel="noopener" aria-label="Voir notre Instagram">
-      <img src="images/th/atelier-ellipse-02.jpg" alt="" loading="lazy"><img src="images/th/cyantasia-stand-03.jpg" alt="" loading="lazy"><img src="images/th/jardin-mylla-03.jpg" alt="" loading="lazy"><img src="images/th/anne-laine-01.jpg" alt="" loading="lazy">
-    </a>
+    <a class="suivre-illu" href="{INFO['instagram']}" target="_blank" rel="noopener" aria-label="Voir notre Instagram"><img src="images/suivez-nous.svg" alt="Un petit téléphone d’où s’envolent les icônes Instagram et Facebook" width="400" height="380" loading="lazy"></a>
   </div>
 </section>
 

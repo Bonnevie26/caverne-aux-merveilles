@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" fill="none" stroke="#4b4038" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- petites feuilles au sol -->
+  <path d="M70 352c40-6 220-6 262 0" stroke-width="2"/>
+  <path d="M96 350c-4-18 4-30 16-36-2 14-6 26-16 36z" fill="#dfe6cf"/>
+  <path d="M96 350c6-12 14-20 26-22" stroke-width="1.8"/>
+  <path d="M312 350c2-16-6-28-18-32 2 12 8 24 18 32z" fill="#dfe6cf"/>
+  <path d="M312 350c-6-10-14-16-24-18" stroke-width="1.8"/>
+
+  <!-- téléphone -->
+  <g transform="rotate(-8 200 250)">
+    <rect x="140" y="158" width="122" height="196" rx="22" fill="#f4f2ec"/>
+    <rect x="152" y="178" width="98" height="152" rx="10" fill="#fff"/>
+    <path d="M186 168h30"/>
+    <circle cx="201" cy="342" r="5"/>
+    <!-- petite publication sur l'écran -->
+    <rect x="164" y="190" width="74" height="60" rx="6" fill="#f0e2c4"/>
+    <path d="M168 244l20-22 14 14 10-10 22 18" stroke-width="2"/>
+    <circle cx="222" cy="206" r="6" stroke-width="2"/>
+    <path d="M170 266c10 0 14-8 14-8s4 8 14 8" stroke-width="2"/>
+    <path d="M166 284h70M166 298h52M166 312h60" stroke-width="2"/>
+  </g>
+
+  <!-- traits d'envol -->
+  <path d="M150 150c-12-18-26-30-44-38" stroke-dasharray="2 9"/>
+  <path d="M232 140c10-22 24-38 42-50" stroke-dasharray="2 9"/>
+  <path d="M196 132c0-16 2-30 6-44" stroke-dasharray="2 9"/>
+
+  <!-- icône Instagram -->
+  <g transform="rotate(-12 80 92)">
+    <rect x="52" y="64" width="56" height="56" rx="16" fill="#f3dccd"/>
+    <circle cx="80" cy="92" r="13"/>
+    <circle cx="96.5" cy="75.5" r="2.4" fill="#4b4038" stroke="none"/>
+  </g>
+
+  <!-- icône Facebook -->
+  <g transform="rotate(10 296 72)">
+    <rect x="270" y="46" width="54" height="54" rx="15" fill="#d6e4d6"/>
+    <path d="M302 100V72c0-7 3-11 10-11h5M292 79h22"/>
+  </g>
+
+  <!-- petit cœur -->
+  <path d="M204 58c-6-10-22-6-18 6 3 8 18 18 18 18s15-10 18-18c4-12-12-16-18-6z" fill="#f3dccd"/>
+
+  <!-- étincelles -->
+  <path d="M138 34v14M131 41h14" stroke-width="2"/>
+  <path d="M346 140v12M340 146h12" stroke-width="2"/>
+  <path d="M44 176v12M38 182h12" stroke-width="2"/>
+  <circle cx="256" cy="24" r="2.5" fill="#4b4038" stroke="none"/>
+  <circle cx="352" cy="44" r="2" fill="#4b4038" stroke="none"/>
+  <circle cx="34" cy="120" r="2" fill="#4b4038" stroke="none"/>
+</svg>

@@ -419,3 +419,8 @@ body{position:relative}
 .suivre-grid:hover img{transform:scale(1.02)}
 @media(max-width:800px){.suivre-in{grid-template-columns:1fr;gap:28px}.suivre-btns .btn{font-size:.95rem}}
 .suivre .btn-light{background:#fff;border-color:#d9d2bd;color:var(--vert-f)}
+.suivre-illu{display:block;max-width:420px;justify-self:center}
+.suivre-illu img{width:100%;height:auto;display:block;animation:flotte 6s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.suivre-illu img{animation:none}}
+@media(max-width:800px){.suivre-illu{max-width:300px}}
