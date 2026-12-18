@@ -391,3 +391,20 @@ body{position:relative}
 .lb-x{top:16px;right:16px}.lb-p{left:14px;top:50%;transform:translateY(-50%)}.lb-n{right:14px;top:50%;transform:translateY(-50%)}
 .lb-c{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--creme);font-family:var(--menu);margin:0;font-size:.95rem}
 @media(max-width:700px){.lb-stage{padding:60px 10px}.lb-p,.lb-n{top:auto;bottom:8px;transform:none}.lb-p{left:20px}.lb-n{right:20px}}
+/* Icônes d'univers, style dessin au trait */
+.ico{width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:.45em;flex:none}
+.chip{display:inline-flex;align-items:center}
+.chip .ico{width:22px;height:22px;margin-right:7px}
+.chip.on .ico{filter:invert(1) brightness(2)}
+.theme-head h2{display:flex;align-items:center}
+.theme-head h2 .ico{width:46px;height:46px;margin-right:12px}
+.u-name{display:flex;align-items:center;justify-content:center}
+.u-name .ico{width:30px;height:30px;margin-right:8px}
+.maker.vu .arch{box-shadow:0 0 0 3px var(--or)}
+/* Transition douce entre les pages (évite le clignotement) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+.site-header{view-transition-name:entete}
+.u-name{flex-direction:column}
+.u-name .ico{width:34px;height:34px;margin:0 0 4px}
+.chip .ico{width:24px;height:24px}

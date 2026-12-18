@@ -34,7 +34,7 @@ THEMES = [
     ('textiles',    'Textiles & laine',        'Laine feutrée, tissus et pièces cousues main.'),
     ('metal-verre', 'Métal & verre',           'Couteaux forgés à la main et vitraux qui jouent avec la lumière.'),
     ('bijoux',      'Bijoux & accessoires',    'Bijoux, cyanotypes et petits accessoires uniques.'),
-    ('bien-etre',   'Bien-être & plantes',     'Savons, cosmétiques et préparations aux plantes des Hautes-Alpes.'),
+    ('bien-etre',   'Bien-être & plantes',     'Savons, cosmétiques et préparations aux plantes de nos montagnes.'),
     ('gourmandises','Gourmandises',            'Miels, biscuits et douceurs de nos fermes et ateliers.'),
 ]
 
@@ -45,7 +45,7 @@ CREATEURS = {
     'anne-vandenhove-sculptrice-ceramiste':  ('Anne Vandenhove', 'Sculptrice & céramiste', 'terre-bois', 'Paris & Embrun'),
     'tarrataterre-virginie-loyer':           ('Tarrataterre', 'Virginie Loyer, potière', 'terre-bois', 'Savines-le-Lac'),
     'en-vie-de-bois-diane-magallon-menuisiere-ebeniste': ('En Vie de Bois', 'Diane Magallon, menuisière-ébéniste', 'terre-bois', 'Serre-Ponçon'),
-    'atelier-ellipse-christele-bergeret':    ('Atelier Ellipse', 'Christèle Bergeret, tourneuse sur bois', 'terre-bois', 'Moriez'),
+    'atelier-ellipse-christele-bergeret':    ('Atelier Ellipse', 'Christèle Bergeret, tourneuse sur bois', 'terre-bois', 'Alpes-de-Haute-Provence'),
     'bart-musschoot-sculptures-lampes-bois':  ('Bart Musschoot', 'Sculptures & lampes en bois', 'terre-bois', ''),
     'les-jouets-du-queyras':                 ('Les jouets du Queyras', 'Jeux et animaux en bois', 'terre-bois', 'Queyras'),
     'estelle-grisot-artiste-peintre-enseignante': ('Estelle Grisot', 'Aquarelle & encre', 'peinture', 'Briançon'),
@@ -69,7 +69,7 @@ CREATEURS = {
     'les-abeilles-de-lucie':                 ('Les abeilles de Lucie', 'Lucie Gantes, apicultrice', 'gourmandises', 'L’Épine'),
     'kreativ-macrame-kristina-lillethun': ('Kreativ Macramé', 'Kristina Lillethun, macramé', 'textiles', ''),
     'une-coccinelle-sur-un-fil-sandra-moreno-mayor': ('Une Coccinelle sur un Fil', 'Sandra Moreno Mayor, couture', 'textiles', ''),
-    'crycina-christine-zoonekyndt': ('Crycina', 'Christine Zoonekyndt, sacs en liège', 'bijoux', ''),
+    'crycina-christine-zoonekyndt': ('Crycina', 'Christine Zoonekyndt, sacs & porte-monnaie en liège', 'textiles', ''),
     'damelo-elodie-villain': ('Damelo', 'Élodie Villain, créations en bois', 'terre-bois', ''),
     'le-rabot-des-bois-tom-minaudo': ('Le Rabot des Bois', 'Tom Minaudo, menuisier créateur', 'terre-bois', ''),
     'didier-mesange-peintre': ('Didier Mésange', 'Peintre', 'peinture', ''),
@@ -167,6 +167,7 @@ for a in arts:
     a['images'] = imap.get(f"{a['section']}__{a.get('id','')}", a['images'])
 # Photos remplacées ou ajoutées
 ART_IMG = {
+    'ceibo-artisane-cueilleuse': ['ceibo-artisane-cueilleuse-01.jpg', 'ceibo-artisane-cueilleuse-04.jpg'],
     'cyantasia': ['cyantasia-stand-%02d.jpg' % i for i in range(1, 5)] + ['cyantasia-%02d.jpg' % i for i in range(1, 5)],
     'tarrataterre-virginie-loyer': ['tarrataterre-stand-01.jpg', 'tarrataterre-stand-02.jpg'] + ['tarrataterre-virginie-loyer-%02d.jpg' % i for i in range(1, 5)],
     'saponine-et-sacados': ['saponine-stand-%02d.jpg' % i for i in range(1, 6)] + ['saponine-et-sacados-%02d.jpg' % i for i in range(1, 7)],
@@ -253,7 +254,7 @@ arts.append(dict(section='galerie', slug='atelier-ellipse-christele-bergeret', t
           '<p><strong>Christèle Bergeret</strong> est <strong>tourneuse sur bois</strong>. Dans son <strong>Atelier Ellipse</strong>, elle part d’essences <strong>locales</strong>, qu’elle collecte, manipule et éprouve avant de les mettre sur le tour, pour révéler le caractère singulier de chaque bois et faire dialoguer les textures.</p>',
           '<p>À la gouge, le bois brut devient des <strong>formes douces et harmonieuses</strong> : bols et coupelles, boîtes à couvercle, vases et soliflores, coupes associées au verre, mais aussi des <strong>bijoux</strong> (bracelets, boucles d’oreilles, pendentifs) où le bois rencontre le métal argenté.</p>',
           '<p>Chêne, noyer, olivier, frêne, if, érable… chaque pièce est unique, et l’étiquette indique les essences qui la composent. Des objets à la fois <strong>décoratifs et utiles</strong>, à découvrir sur son étagère lumineuse au fond de la boutique.</p>',
-          '<p><strong>Atelier Ellipse</strong> · Christèle Bergeret · Moriez (Alpes-de-Haute-Provence) · <a href="https://atelier-ellipse.fr">atelier-ellipse.fr</a></p>'],
+          '<p><strong>Atelier Ellipse</strong> · Christèle Bergeret · Alpes-de-Haute-Provence · <a href="https://atelier-ellipse.fr">atelier-ellipse.fr</a></p>'],
     images=['atelier-ellipse-%02d.jpg' % i for i in (2, 1, 3, 4)]))
 covers['atelier-ellipse-christele-bergeret'] = 'atelier-ellipse-02.jpg'
 arts.append(dict(section='galerie', slug='bart-musschoot-sculptures-lampes-bois', title='Bart Musschoot – Sculptures et lampes en bois', date='',
@@ -302,7 +303,7 @@ arts.append(dict(section='galerie', slug='kreativ-macrame-kristina-lillethun', t
 covers['kreativ-macrame-kristina-lillethun'] = 'a-venir.jpg'
 arts.append(dict(section='galerie', slug='une-coccinelle-sur-un-fil-sandra-moreno-mayor', title='Une Coccinelle sur un Fil', date='', body=['<p><strong>Sandra Moreno Mayor</strong> imagine et coud à la main des <strong>créations textiles</strong> colorées sous le nom d’<strong>Une Coccinelle sur un Fil</strong>.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
 covers['une-coccinelle-sur-un-fil-sandra-moreno-mayor'] = 'a-venir.jpg'
-arts.append(dict(section='galerie', slug='crycina-christine-zoonekyndt', title='Crycina', date='', body=['<p><strong>Christine Zoonekyndt</strong> crée des <strong>sacs et accessoires en liège</strong>, une matière naturelle, légère et résistante, qu’elle travaille à la main sous le nom de <strong>Crycina</strong>.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
+arts.append(dict(section='galerie', slug='crycina-christine-zoonekyndt', title='Crycina', date='', body=['<p><strong>Christine Zoonekyndt</strong> crée des <strong>sacs et porte-monnaie en liège</strong>, une matière naturelle, légère et résistante, qu’elle travaille à la main sous le nom de <strong>Crycina</strong>.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
 covers['crycina-christine-zoonekyndt'] = 'a-venir.jpg'
 arts.append(dict(section='galerie', slug='damelo-elodie-villain', title='Damelo', date='', body=['<p><strong>Élodie Villain</strong> façonne de jolies <strong>créations en bois</strong> sous le nom de <strong>Damelo</strong>, entre objets du quotidien et petites pièces décoratives.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
 covers['damelo-elodie-villain'] = 'a-venir.jpg'
@@ -316,8 +317,8 @@ arts.append(dict(section='galerie', slug='marie-christine-jacot-peintre', title=
 covers['marie-christine-jacot-peintre'] = 'a-venir.jpg'
 arts.append(dict(section='galerie', slug='la-fee-des-delices-jihanne', title='La Fée des Délices', date='', body=['<p><strong>Jihanne</strong> prépare sous le nom de <strong>La Fée des Délices</strong> des <strong>tisanes</strong> et des <strong>cosmétiques</strong> aux plantes, avec soin et gourmandise.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
 covers['la-fee-des-delices-jihanne'] = 'a-venir.jpg'
-arts.append(dict(section='galerie', slug='les-sens-de-violette-violette-lyons', title='Les Sens de Violette', date='', body=['<p><strong>Violette Lyons</strong> élabore sous le nom des <strong>Sens de Violette</strong> des <strong>huiles alimentaires</strong> et des <strong>cosmétiques</strong> naturels.</p>', '<p class="bientot"><em>Photos et présentation détaillée à venir : en attendant, venez découvrir ses créations à la boutique.</em></p>'], images=[]))
-covers['les-sens-de-violette-violette-lyons'] = 'a-venir.jpg'
+arts.append(dict(section='galerie', slug='les-sens-de-violette-violette-lyons', title='Les Sens de Violette', date='', body=['<p><strong>Violette Lyons</strong> élabore sous le nom des <strong>Sens de Violette</strong> des <strong>huiles d’olive</strong> et des <strong>cosmétiques naturels à base de lait</strong> : crèmes, laits pour le corps, savons et soins doux pour la peau, à découvrir sur son étagère de la boutique.</p>'], images=['sens-violette-01.jpg', 'sens-violette-02.jpg']))
+covers['les-sens-de-violette-violette-lyons'] = 'sens-violette-01.jpg'
 
 arts.append(dict(section='galerie', slug='haifa-bonnevie-aquarelles-botaniques', title='Haïfa Bonnevie – Aquarelles botaniques', date='',
     body=['<p><em>Entre délicatesse botanique et poésie du vivant.</em></p>',
@@ -387,11 +388,17 @@ window.saison=m=>{
 saison(new Date().getMonth()+1);
 }</script>'''
 
-def page(title, body, depth, current, description=''):
+SITE_URL = 'https://la-caverne-aux-merveilles-embrun.fr'
+PAGES = []
+JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"La Caverne aux Merveilles","description":"Boutique associative de créateurs et d’artisanat d’art à Embrun (Hautes-Alpes) : céramique, poterie, bois, bijoux, aquarelles, savons, cosmétiques naturels, miel et gourmandises locales, ateliers créatifs.","url":"https://la-caverne-aux-merveilles-embrun.fr/","image":"https://la-caverne-aux-merveilles-embrun.fr/images/facade-ete.jpg","logo":"https://la-caverne-aux-merveilles-embrun.fr/images/logo.png","telephone":"+33608039585","email":"an.nat.lav@gmail.com","address":{"@type":"PostalAddress","streetAddress":"73 rue de la Liberté","postalCode":"05200","addressLocality":"Embrun","addressRegion":"Hautes-Alpes","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":44.5646,"longitude":6.4955},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:30","closes":"19:00"}],"sameAs":["https://facebook.com/profile.php?id=100090816190372","https://instagram.com/caverne_aux_merveilles_embrun/"]}</script>'''
+def page(title, body, depth, current, description='', path=None, image=None):
     pre = '../' * depth
     nav = ''.join(f'<li><a href="{pre}{h}"{" aria-current=page" if l == current else ""}>{l}</a></li>' for l, h in NAV)
-    full = f'{title} | La Caverne aux Merveilles' if title else 'La Caverne aux Merveilles — Boutique de créateurs à Embrun'
-    desc = description or "Boutique associative de créateurs et artisans des Hautes-Alpes au cœur d'Embrun : créations faites main et ateliers créatifs."
+    full = f'{title} | La Caverne aux Merveilles, Embrun' if title else 'La Caverne aux Merveilles — Boutique de créateurs et artisanat local à Embrun, Hautes-Alpes'
+    desc = description or "Boutique de créateurs à Embrun (Hautes-Alpes) : céramique, bois, bijoux, aquarelles, savons, cosmétiques naturels, miel et idées cadeaux faites main par 35 artisans locaux. Ateliers créatifs toute l'année."
+    url = SITE_URL + '/' + (path or '')
+    if path is not None: PAGES.append(path)
+    og = SITE_URL + '/images/' + (image or 'facade-ete.jpg')
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -401,9 +408,19 @@ def page(title, body, depth, current, description=''):
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{pre}images/accueil-05.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="La Caverne aux Merveilles">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
 <link rel="icon" href="{pre}images/favicon.png">
+<link rel="preload" href="{pre}fonts/alice-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}fonts/amatic-sc-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}fonts/josefin-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}style.css">
+{JSONLD if current == 'Accueil' and depth == 0 and not title else ''}
 </head>
 <body class="{"home" if current == "Accueil" else ""}">
 <a class="skip" href="#contenu">Passer au contenu principal</a>
@@ -561,8 +578,8 @@ for slug, c in CREATEURS.items():
     theme_cover.setdefault(c[2], covers[slug])
 theme_cover['textiles'] = covers['anne-la-vie-en-couleurs-laine-feutree']
 univers = ''.join(f'''<a class="univers" href="galerie/#{k}">
-  <span class="arch"><img src="images/{theme_cover[k]}" alt="" loading="lazy"></span>
-  <span class="u-name">{esc(n)}</span><span class="u-count">{theme_counts[k]} créateur{"s" if theme_counts[k] > 1 else ""}</span></a>''' for k, n, _ in THEMES)
+  <span class="arch"><img src="images/th/{theme_cover[k]}" alt="" loading="lazy" decoding="async"></span>
+  <span class="u-name"><img class="ico" src="images/icones/{k}.svg" alt="" width="30" height="30">{esc(n)}</span><span class="u-count">{theme_counts[k]} créateur{"s" if theme_counts[k] > 1 else ""}</span></a>''' for k, n, _ in THEMES)
 
 FONDATEURS = [
     ('Anne', 'Laine feutrée', "Experte en laine feutrée, elle crée des pièces délicates et colorées, inspirées par la nature et les textures.", 'galerie/anne-la-vie-en-couleurs-laine-feutree/', 'anne-portrait.jpg'),
@@ -579,7 +596,7 @@ home = f'''
     <div class="hero-txt">
       <p class="kicker">Boutique de créateurs · Embrun</p>
       <h1>Entrez dans la caverne, les merveilles sont faites main</h1>
-      <p>Céramique, bois, laine, aquarelle, savons et miels : une trentaine d'artisans et d'artistes des Hautes-Alpes réunis au cœur d'Embrun, et des ateliers pour apprendre à leurs côtés.</p>
+      <p><strong>Boutique de créateurs et d’artisanat d’art au cœur d’Embrun</strong> : céramique et poterie, bois tourné, bijoux, aquarelles, cyanotypes, couture et laine feutrée, savons artisanaux, cosmétiques naturels, miel et gourmandises locales. Plus de trente artisans des Hautes-Alpes et des alentours, des <strong>idées cadeaux uniques faites main en France</strong>, et des <strong>ateliers créatifs</strong> pour petits et grands.</p>
       <div class="hero-btns"><a class="btn" href="galerie/">Découvrir les créateurs</a><a class="btn btn-ghost" href="ateliers/">Les ateliers du mois</a></div>
     </div>
     <div class="hero-arch">
@@ -666,25 +683,25 @@ function go(i){{im[s].classList.remove('on');dots.children[s].classList.remove('
 go(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>go(s+1),5000);
 }}</script>
 '''
-write('index.html', page('', home, 0, 'Accueil'))
+write('index.html', page('', home, 0, 'Accueil', path=''))
 
 # =====================================================================
 # GALERIE / CRÉATEURS
 # =====================================================================
-chips = '<button class="chip on" data-f="tous">Tous</button>' + ''.join(f'<button class="chip" data-f="{k}">{esc(n)}</button>' for k, n, _ in THEMES)
+chips = '<button class="chip on" data-f="tous"><img class="ico" src="../images/icones/tous.svg" alt="" width="22" height="22">Tous</button>' + ''.join(f'<button class="chip" data-f="{k}"><img class="ico" src="../images/icones/{k}.svg" alt="" width="22" height="22">{esc(n)}</button>' for k, n, _ in THEMES)
 sections = ''
 for k, n, d in THEMES:
     cards = ''
     for slug, (nom, metier, th, lieu) in CREATEURS.items():
         if th != k: continue
         cards += f'''<a class="maker" href="{slug}/">
-  <span class="arch"><img src="../images/{covers[slug]}" alt="" loading="lazy"></span>
+  <span class="arch"><img src="../images/th/{covers[slug]}" alt="{esc(nom)}" loading="lazy" decoding="async"></span>
   <span class="m-name">{esc(nom)}</span><span class="m-job">{esc(metier)}</span>{f'<span class="m-place">{esc(lieu)}</span>' if lieu else ''}
 </a>'''
-    sections += f'<section class="theme" id="{k}" data-t="{k}"><div class="theme-head"><h2>{esc(n)}</h2><p>{esc(d)}</p></div><div class="makers">{cards}</div></section>'
+    sections += f'<section class="theme" id="{k}" data-t="{k}"><div class="theme-head"><h2><img class="ico" src="../images/icones/{k}.svg" alt="" width="44" height="44">{esc(n)}</h2><p>{esc(d)}</p></div><div class="makers">{cards}</div></section>'
 
 gal = f'''<section class="page-hero">
-  <div class="wrap"><p class="kicker">{len(CREATEURS)} créateurs des Hautes-Alpes</p><h1>Nos créateurs</h1>
+  <div class="wrap"><p class="kicker">{len(CREATEURS)} créateurs des Hautes-Alpes et des alentours</p><h1>Nos créateurs</h1>
   <p>Chaque pièce de la boutique a un visage. Choisissez un univers, puis entrez dans l'atelier de chacun.</p></div>
 </section>
 <nav class="chips wrap" aria-label="Filtrer par univers">{chips}</nav>
@@ -694,8 +711,16 @@ const ch=[...document.querySelectorAll('.chip')],th=[...document.querySelectorAl
 function f(k){{ch.forEach(c=>c.classList.toggle('on',c.dataset.f===k));th.forEach(t=>t.hidden=k!=='tous'&&t.dataset.t!==k)}}
 ch.forEach(c=>c.onclick=()=>{{f(c.dataset.f);history.replaceState(null,'',c.dataset.f==='tous'?location.pathname:'#'+c.dataset.f)}});
 const h=location.hash.slice(1);if(th.some(t=>t.dataset.t===h))f(h);
+const K='gal-pos';
+document.querySelectorAll('.maker').forEach(a=>a.addEventListener('click',()=>{{try{{sessionStorage.setItem(K,JSON.stringify({{h:location.hash,s:a.getAttribute('href'),y:scrollY}}))}}catch(e){{}}}}));
+try{{const r=document.referrer,p=JSON.parse(sessionStorage.getItem(K)||'null');
+ if(p&&r&&r.indexOf('/galerie/')>-1&&!/\/galerie\/(#.*)?$/.test(r)){{
+  if(p.h&&!h){{const k=p.h.slice(1);if(th.some(t=>t.dataset.t===k)){{f(k);history.replaceState(null,'',p.h)}}}}
+  const c=document.querySelector('.maker[href="'+p.s+'"]');
+  if(c)requestAnimationFrame(()=>{{c.scrollIntoView({{block:'center'}});c.classList.add('vu')}});
+ }}}}catch(e){{}}
 }}</script>'''
-write('galerie/index.html', page('Nos créateurs', gal, 1, 'Nos créateurs', 'Les créateurs et artisans des Hautes-Alpes de La Caverne aux Merveilles, classés par univers.'))
+write('galerie/index.html', page('Nos créateurs et artisans', gal, 1, 'Nos créateurs', f"{len(CREATEURS)} créateurs et artisans d'art des Hautes-Alpes et des alentours : céramistes, potiers, tourneurs sur bois, bijoutiers, couturières, peintres, savonnières, apicultrice… à découvrir à La Caverne aux Merveilles, Embrun.", path='galerie/'))
 
 # Fiches créateurs
 gslugs = list(CREATEURS.keys())
@@ -703,12 +728,12 @@ for i, slug in enumerate(gslugs):
     a = ART[slug]; nom, metier, th, lieu = CREATEURS[slug]
     tname = dict((k, n) for k, n, _ in THEMES)[th]
     imgs = a['images']
-    rest = ''.join(f'<a href="../../images/{im}" target="_blank"><img src="../../images/{im}" alt="" loading="lazy"></a>' for im in imgs[1:])
+    rest = ''.join(f'<a href="../../images/{im}"><img src="../../images/th/{im}" alt="{esc(nom)} – photo {n + 2}" loading="lazy" decoding="async"></a>' for n, im in enumerate(imgs[1:]))
     linked = [x for x in ATELIERS if x['fiche'] == slug]
     atl_box = ''.join(f'<div class="callout"><p class="kicker">Atelier</p><h3>{esc(x["titre"])}</h3><p>{esc(x["texte"])}</p><a class="link" href="../../ateliers/#{x["id"]}">Dates et réservation →</a></div>' for x in linked)
     prev_s, next_s = gslugs[i - 1], gslugs[(i + 1) % len(gslugs)]
     body = f'''<article class="wrap article">
-  <p class="crumbs"><a href="../../">Accueil</a> › <a href="../">Nos créateurs</a> › <a href="../#{th}">{esc(tname)}</a></p>
+  <p class="crumbs"><a href="../../">Accueil</a> › <a href="../" onclick="if(document.referrer.indexOf('/galerie/')>-1&&history.length>1){{history.back();return false}}">Nos créateurs</a> › <a href="../#{th}">{esc(tname)}</a></p>
   <div class="article-grid">
     <div class="arch tall"><img src="../../images/{covers[slug]}" alt="{esc(nom)}"></div>
     <div class="text">
@@ -722,7 +747,9 @@ for i, slug in enumerate(gslugs):
   <nav class="prevnext"><a href="../{prev_s}/">‹ {esc(CREATEURS[prev_s][0])}</a><a href="../{next_s}/">{esc(CREATEURS[next_s][0])} ›</a></nav>
 </article>'''
     plain = ' '.join(re.sub('<[^>]+>', ' ', ' '.join(a['body'])).split())[:155]
-    write(f'galerie/{slug}/index.html', page(nom, body, 2, 'Nos créateurs', plain or f'{nom} — {metier}'))
+    seo_desc = f"{nom} – {metier}. " + (plain or '')
+    seo_desc = (seo_desc[:150].rsplit(' ', 1)[0] + '…') if len(seo_desc) > 155 else seo_desc
+    write(f'galerie/{slug}/index.html', page(f'{nom} – {metier}', body, 2, 'Nos créateurs', seo_desc + ' Créations faites main à Embrun.', path=f'galerie/{slug}/', image=covers[slug]))
 
 # =====================================================================
 # ATELIERS
@@ -777,12 +804,12 @@ atl = f'''<section class="page-hero">
   <div class="block-head"><h2 class="h1">Retour sur nos ateliers</h2><p>Quelques souvenirs des ateliers passés, pour vous donner une idée de ce qui vous attend.</p></div>
   <div class="journal">{journal}</div>
 </section>'''
-write('ateliers/index.html', page('Ateliers', atl, 1, 'Ateliers', 'Ateliers créatifs à Embrun animés par les créateurs de La Caverne aux Merveilles : aquarelle, laine feutrée, poterie, savon, plantes.'))
+write('ateliers/index.html', page('Ateliers créatifs à Embrun', atl, 1, 'Ateliers', "Ateliers créatifs à Embrun pour enfants et adultes avec les artisans de La Caverne aux Merveilles : aquarelle, poterie, laine feutrée, peinture japonaise, cyanotype, créations végétales. Réservation par téléphone.", path='ateliers/'))
 
 aslugs = [a['slug'] for a in arts if a['section'] == 'ateliers']
 for i, slug in enumerate(aslugs):
     a = ART[slug]; imgs = a['images']
-    rest = ''.join(f'<a href="../../images/{im}" target="_blank"><img src="../../images/{im}" alt="" loading="lazy"></a>' for im in imgs[1:])
+    rest = ''.join(f'<a href="../../images/{im}"><img src="../../images/th/{im}" alt="{esc(nom)} – photo {n + 2}" loading="lazy" decoding="async"></a>' for n, im in enumerate(imgs[1:]))
     off = next((x for x in ATELIERS if x['article'] == slug), None)
     cta = f'<div class="callout"><p class="kicker">Envie de participer ?</p><h3>{esc(off["titre"])}</h3><p>Prochaines dates et tarifs sur la page des ateliers.</p><div class="offer-actions">{reserver(off.get("tel"))}<a class="link" href="../#{off["id"]}">Voir les infos →</a></div></div>' if off else ''
     d = short_date(a['date'])
@@ -795,7 +822,7 @@ for i, slug in enumerate(aslugs):
   {f'<div class="photos">{rest}</div>' if rest else ''}
   <nav class="prevnext"><a href="../">‹ Tous les ateliers</a><a href="../../contact/">Nous contacter ›</a></nav>
 </article>'''
-    write(f'ateliers/{slug}/index.html', page(a['title'], body, 2, 'Ateliers', ' '.join(re.sub('<[^>]+>', ' ', ' '.join(a['body'])).split())[:155]))
+    write(f'ateliers/{slug}/index.html', page(a['title'], body, 2, 'Ateliers', path=f'ateliers/{slug}/', description= ' '.join(re.sub('<[^>]+>', ' ', ' '.join(a['body'])).split())[:155]))
 
 # =====================================================================
 # CONTACT
@@ -813,7 +840,7 @@ contact = f'''<section class="page-hero"><div class="wrap"><p class="kicker">Emb
   </div>
   <iframe class="map" title="Plan d'accès à la boutique" loading="lazy" src="https://maps.google.com/maps?q={q}&z=16&output=embed"></iframe>
 </section>'''
-write('contact/index.html', page('Contact', contact, 1, 'Contact', 'Adresse, horaires et contact de La Caverne aux Merveilles, 73 rue de la Liberté à Embrun.'))
+write('contact/index.html', page('Contact, adresse et horaires', contact, 1, 'Contact', "La Caverne aux Merveilles, 73 rue de la Liberté, 05200 Embrun : boutique de créateurs ouverte du mardi au samedi, 10h–12h30 et 14h30–19h. Téléphone 06 08 03 95 85.", path='contact/'))
 
 # Redirections des anciennes adresses Webador + 404
 lines = []
@@ -823,6 +850,26 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'html'))):
         lines.append(f'/{sec}/{rest}  /{sec}/{slug}/  301')
 lines = [l.replace('/galerie/haifa-bonnevie-atelier-modestine-linge-de-maison/', '/galerie/haifa-bonnevie-aquarelles-botaniques/') for l in lines] + ['/galerie/haifa-bonnevie-atelier-modestine-linge-de-maison/*  /galerie/haifa-bonnevie-aquarelles-botaniques/  301']
 write('_redirects', '\n'.join(lines) + '\n')
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE_URL}/{p}</loc><lastmod>{_today}</lastmod><priority>{"1.0" if p == "" else "0.8" if p.count("/") == 1 else "0.6"}</priority></url>\n' for p in PAGES) + '</urlset>\n')
+write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+write('_headers', '''/images/*
+  Cache-Control: public, max-age=2592000
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/style.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+''')
 write('404.html', page('Page introuvable', '<section class="page-hero"><div class="wrap"><h1>Cette galerie de la caverne est vide…</h1><p>La page que vous cherchez n’existe plus.</p><a class="btn" href="/">Retour à l’accueil</a></div></section>', 0, ''))
 _p404 = os.path.join(SITE, '404.html'); _t = open(_p404, encoding='utf-8').read().replace('<head>', '<head><base href="/">', 1); open(_p404, 'w', encoding='utf-8').write(_t)
 print('Site généré :', SITE)
+
+# --- Vignettes légères (600 px) pour les listes et galeries ---
+from PIL import Image as _Im
+_src = os.path.join(SITE, 'images'); _th = os.path.join(_src, 'th'); os.makedirs(_th, exist_ok=True)
+for _f in os.listdir(_src):
+    if not _f.lower().endswith('.jpg'): continue
+    _o = os.path.join(_th, _f)
+    if os.path.exists(_o) and os.path.getmtime(_o) >= os.path.getmtime(os.path.join(_src, _f)): continue
+    _i = _Im.open(os.path.join(_src, _f)).convert('RGB'); _i.thumbnail((600, 600)); _i.save(_o, quality=78, progressive=True, optimize=True)
