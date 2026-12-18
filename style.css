@@ -446,3 +446,15 @@ body{position:relative}
 .univers-grid .univers:nth-child(5){grid-column:2/span 2}
 @media(max-width:600px){.univers-grid{grid-template-columns:repeat(4,1fr)}.univers-grid .univers:nth-child(5){grid-column:span 2}.univers-grid .univers:last-child{grid-column:2/span 2}}
 .ig-head>span:nth-child(2){min-width:0;flex:1}.ig-head b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* avis Google */
+.avis{text-align:center}
+.avis-note{margin:.2rem 0 1.6rem;color:var(--vert-f);font-size:1.05rem}
+.avis-stars{color:var(--or);letter-spacing:.12em;font-size:1.15rem}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;text-align:left}
+.avis-card{margin:0;background:var(--creme);border-radius:18px;padding:1.4rem 1.5rem;box-shadow:0 2px 10px rgba(59,71,48,.08);display:flex;flex-direction:column;gap:.7rem}
+.avis-card blockquote{margin:0;font-style:italic;line-height:1.55;flex:1}
+.avis-card figcaption{font-weight:700;color:var(--vert-f)}
+.avis-card figcaption span{font-weight:400;color:#7a7065;font-size:.9rem}
+.avis-cta{margin-top:1.6rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.avis .btn-light{border-color:var(--vert);}
+@media(max-width:800px){.avis-grid{grid-template-columns:1fr}}
