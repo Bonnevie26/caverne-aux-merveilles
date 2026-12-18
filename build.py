@@ -20,7 +20,8 @@ INFO = {
     'adresse1': '73, rue de la Liberté', 'adresse2': '05200 Embrun',
     'tel': '06 08 03 95 85', 'tel_lien': '+33608039585',
     'email': 'an.nat.lav@gmail.com',
-    'horaires': ['Du mardi au samedi', '10h – 12h30 et 14h30 – 19h', 'Dimanche et lundi : fermé'],
+    'horaires': ['Fêtes de fin d’année : ouvert tous les jours', 'du 19 au 23 décembre : 10h – 12h30 et 14h – 19h', 'à partir du 24 décembre : 10h – 12h30 et 14h30 – 19h'],
+    # horaires habituels : ['Du mardi au samedi', '10h – 12h30 et 14h30 – 19h', 'Dimanche et lundi : fermé'],
     'facebook': 'https://facebook.com/profile.php?id=100090816190372',
     'instagram': 'https://instagram.com/caverne_aux_merveilles_embrun/',
 }
@@ -390,7 +391,7 @@ saison(new Date().getMonth()+1);
 
 SITE_URL = 'https://la-caverne-aux-merveilles-embrun.fr'
 PAGES = []
-JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"La Caverne aux Merveilles","description":"Boutique associative de créateurs et d’artisanat d’art à Embrun (Hautes-Alpes) : céramique, poterie, bois, bijoux, aquarelles, savons, cosmétiques naturels, miel et gourmandises locales, ateliers créatifs.","url":"https://la-caverne-aux-merveilles-embrun.fr/","image":"https://la-caverne-aux-merveilles-embrun.fr/images/facade-ete.jpg","logo":"https://la-caverne-aux-merveilles-embrun.fr/images/logo.png","telephone":"+33608039585","email":"an.nat.lav@gmail.com","address":{"@type":"PostalAddress","streetAddress":"73 rue de la Liberté","postalCode":"05200","addressLocality":"Embrun","addressRegion":"Hautes-Alpes","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":44.5646,"longitude":6.4955},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:30","closes":"19:00"}],"sameAs":["https://facebook.com/profile.php?id=100090816190372","https://instagram.com/caverne_aux_merveilles_embrun/"]}</script>'''
+JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"La Caverne aux Merveilles","description":"Boutique associative de créateurs et d’artisanat d’art à Embrun (Hautes-Alpes) : céramique, poterie, bois, bijoux, aquarelles, savons, cosmétiques naturels, miel et gourmandises locales, ateliers créatifs.","url":"https://la-caverne-aux-merveilles-embrun.fr/","image":"https://la-caverne-aux-merveilles-embrun.fr/images/facade-ete.jpg","logo":"https://la-caverne-aux-merveilles-embrun.fr/images/logo.png","telephone":"+33608039585","email":"an.nat.lav@gmail.com","address":{"@type":"PostalAddress","streetAddress":"73 rue de la Liberté","postalCode":"05200","addressLocality":"Embrun","addressRegion":"Hautes-Alpes","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":44.5646,"longitude":6.4955},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"14:30","closes":"19:00"}],"sameAs":["https://facebook.com/profile.php?id=100090816190372","https://instagram.com/caverne_aux_merveilles_embrun/"]}</script>'''
 def page(title, body, depth, current, description='', path=None, image=None):
     pre = '../' * depth
     nav = ''.join(f'<li><a href="{pre}{h}"{" aria-current=page" if l == current else ""}>{l}</a></li>' for l, h in NAV)
@@ -789,7 +790,7 @@ atl = f'''<section class="page-hero">
     <p class="kicker">Ce mois-ci à la boutique</p>
     <h2 class="h1">{AGENDA_MOIS}</h2>
     {agenda_html('../')}
-    <div class="howto"><h3>Comment réserver ?</h3><p>Chaque atelier se réserve directement auprès de l’artisan, au numéro indiqué sur le bouton « Réserver ». Vous pouvez aussi appeler la boutique au <a href="tel:{INFO['tel_lien']}">{INFO['tel']}</a> ou passer nous voir du mardi au samedi. Les places sont limitées pour garder des groupes à taille humaine.</p></div>
+    <div class="howto"><h3>Comment réserver ?</h3><p>Chaque atelier se réserve directement auprès de l’artisan, au numéro indiqué sur le bouton « Réserver ». Vous pouvez aussi appeler la boutique au <a href="tel:{INFO['tel_lien']}">{INFO['tel']}</a> ou passer nous voir aux heures d’ouverture. Les places sont limitées pour garder des groupes à taille humaine.</p></div>
   </div>
 </section>
 
@@ -841,7 +842,7 @@ contact = f'''<section class="page-hero"><div class="wrap"><p class="kicker">Emb
   </div>
   <iframe class="map" title="Plan d'accès à la boutique" loading="lazy" src="https://maps.google.com/maps?q={q}&z=16&output=embed"></iframe>
 </section>'''
-write('contact/index.html', page('Contact, adresse et horaires', contact, 1, 'Contact', "La Caverne aux Merveilles, 73 rue de la Liberté, 05200 Embrun : boutique de créateurs ouverte du mardi au samedi, 10h–12h30 et 14h30–19h. Téléphone 06 08 03 95 85.", path='contact/'))
+write('contact/index.html', page('Contact, adresse et horaires', contact, 1, 'Contact', "La Caverne aux Merveilles, 73 rue de la Liberté, 05200 Embrun : boutique de créateurs ouverte tous les jours pendant les fêtes, 10h–12h30 et 14h30–19h. Téléphone 06 08 03 95 85.", path='contact/'))
 
 # Redirections des anciennes adresses Webador + 404
 lines = []
