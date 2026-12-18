@@ -663,6 +663,20 @@ addEventListener('scroll',()=>{{if(!t)t=requestAnimationFrame(f)}},{{passive:tru
   <div class="split-img"><img src="images/accueil-08.jpg" alt="Vitrine de la boutique, rue de la Liberté à Embrun" loading="lazy"></div>
 </section>
 
+<section class="suivre">
+  <div class="wrap suivre-in">
+    <div class="suivre-txt">
+      <p class="kicker">Les coulisses de la caverne</p>
+      <h2 class="h1">Suivez-nous</h2>
+      <p>Nouveaux créateurs, <strong>nouvelles pièces sur les étagères</strong>, ateliers du mois, petits moments de la boutique… On partage la vie de la caverne sur <strong>Instagram</strong> et <strong>Facebook</strong>. Venez y faire un tour, et n’hésitez pas à nous écrire un mot.</p>
+      <p class="suivre-btns"><a class="btn" href="{INFO['instagram']}" target="_blank" rel="noopener">{ICON_IG} @caverne_aux_merveilles_embrun</a><a class="btn btn-light" href="{INFO['facebook']}" target="_blank" rel="noopener">{ICON_FB} La Caverne aux Merveilles</a></p>
+    </div>
+    <a class="suivre-grid" href="{INFO['instagram']}" target="_blank" rel="noopener" aria-label="Voir notre Instagram">
+      <img src="images/th/atelier-ellipse-02.jpg" alt="" loading="lazy"><img src="images/th/cyantasia-stand-03.jpg" alt="" loading="lazy"><img src="images/th/jardin-mylla-03.jpg" alt="" loading="lazy"><img src="images/th/anne-laine-01.jpg" alt="" loading="lazy">
+    </a>
+  </div>
+</section>
+
 <section class="visit">
   <div class="wrap visit-in">
     <div class="framed r45 mid"><div class="arch"><img src="images/accueil-05.jpg" alt="Les créatrices dans la boutique" loading="lazy"></div></div>
