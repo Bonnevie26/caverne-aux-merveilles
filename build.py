@@ -415,6 +415,7 @@ def page(title, body, depth, current, description='', path=None, image=None):
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
+<meta name="google-site-verification" content="C3AYc_wt8DwH2omgoZappHQ730GMk8W9QW31QodiSpU">
 <link rel="icon" href="{pre}images/favicon.png">
 <link rel="preload" href="{pre}fonts/alice-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}fonts/amatic-sc-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
