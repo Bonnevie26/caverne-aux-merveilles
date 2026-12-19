@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/alice-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/amatic-sc-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/josefin-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4b9b4c78">
+<link rel="stylesheet" href="style.css?v=ec6866cf">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"La Caverne aux Merveilles","description":"Boutique associative de créateurs et d’artisanat d’art à Embrun (Hautes-Alpes) : céramique, poterie, bois, bijoux, aquarelles, savons, cosmétiques naturels, miel et gourmandises locales, ateliers créatifs.","url":"https://la-caverne-aux-merveilles-embrun.fr/","image":"https://la-caverne-aux-merveilles-embrun.fr/images/facade-ete.jpg","logo":"https://la-caverne-aux-merveilles-embrun.fr/images/logo.png","telephone":"+33608039585","email":"an.nat.lav@gmail.com","address":{"@type":"PostalAddress","streetAddress":"73 rue de la Liberté","postalCode":"05200","addressLocality":"Embrun","addressRegion":"Hautes-Alpes","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":44.5646,"longitude":6.4955},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"14:30","closes":"19:00"}],"sameAs":["https://facebook.com/profile.php?id=100090816190372","https://instagram.com/caverne_aux_merveilles_embrun/"]}</script>
 </head>
 <body class="home">
@@ -337,5 +337,6 @@ st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;dx=0;},{passive:tru
 st.addEventListener('touchmove',e=>{if(x0===null)return;dx=e.touches[0].clientX-x0;im.style.transform='translateX('+dx+'px)';},{passive:true});
 st.addEventListener('touchend',()=>{if(Math.abs(dx)>50)show(i+(dx<0?1:-1));else im.style.transform='';x0=null;dx=0;});
 })()}</script>
+<script>(function(){if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{rootMargin:'80px'});document.querySelectorAll('.vitrine,.noel-sky').forEach(el=>{el.classList.add('io');io.observe(el);});})()</script>
 </body>
 </html>

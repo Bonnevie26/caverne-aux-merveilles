@@ -458,3 +458,15 @@ body{position:relative}
 .avis-cta{margin-top:1.6rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
 .avis .btn-light{border-color:var(--vert);}
 @media(max-width:800px){.avis-grid{grid-template-columns:1fr}}
+/* Perf : animations allégées */
+.vt-track-wrap{-webkit-mask:none;mask:none;position:relative}
+.vt-track-wrap::before,.vt-track-wrap::after{content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none}
+.vt-track-wrap::before{left:0;background:linear-gradient(90deg,var(--creme),rgba(248,245,236,0))}
+.vt-track-wrap::after{right:0;background:linear-gradient(270deg,var(--creme),rgba(248,245,236,0))}
+.vt-track{will-change:transform;backface-visibility:hidden}
+.vt-img img{transform:translateZ(0)}
+.vitrine.io:not(.vis) .vt-track{animation-play-state:paused}
+.fall{will-change:transform,opacity}
+.fall.obj,.fall.flake{filter:none}
+.noel-sky.io:not(.vis) .fall{animation-play-state:paused;visibility:hidden}
+@media(max-width:820px){.fall:nth-child(2n){display:none}}
