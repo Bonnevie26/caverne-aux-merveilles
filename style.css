@@ -475,3 +475,6 @@ body{position:relative}
 /* Vitrine courte : 5 pièces en boucle */
 .vt-track{animation-duration:50s}
 @media(max-width:820px){.vt-track{animation-duration:40s}}
+/* Agenda : janvier dans un vert plus clair pour le distinguer de décembre */
+.ag.m1 .ag-date{background:#5f8f6b}
+.ag.m1 .ag-txt h3{color:#4a7a57}
